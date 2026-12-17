@@ -19,8 +19,8 @@
  },
  "anim_dinara": {
   "body": 80,
-  "frameHeight": 84,
-  "frameWidth": 55,
+  "frameHeight": 98,
+  "frameWidth": 100,
   "frames": 5
  },
  "anim_ivan": {
