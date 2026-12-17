@@ -61,13 +61,26 @@ figcaption { margin-top: 6px; }
 .stage-links { display: flex; flex-wrap: wrap; gap: 6px 12px; }
 .stage-links a { color: #e8ce9c; text-underline-offset: 3px; }
 #stage-index { margin-bottom: 18px; }
-.stage-kit {
+.stage-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
   margin: 8px 0;
   padding: 12px 14px;
   background: #202228;
   border: 1px solid var(--line);
   border-radius: 9px;
 }
+.stage-launch {
+  padding: .45rem .65rem;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-underline-offset: 3px;
+  font-size: .875rem;
+}
+.stage-launch:hover { border-color: var(--accent); }
 .stage-kit summary { cursor: pointer; font-weight: 600; }
 .stage-content {
   display: grid;

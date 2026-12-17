@@ -4,6 +4,8 @@ import { input } from './core/input.js';
 import { tapCounter, isAdmin, setAdmin } from './core/admin.js';
 import { loadArt } from './ui/art.js';
 import { LEVELS } from './data/levels.js';
+import { startLevel } from './core/flow.js';
+import { useTemporaryProgress } from './core/save.js';
 import { IntroScene } from './scenes/IntroScene.js';
 import { BattleScene } from './scenes/BattleScene.js';
 import { RunnerScene } from './scenes/RunnerScene.js';
@@ -21,12 +23,34 @@ const LEVEL_SCENES = { Intro: IntroScene, Battle: BattleScene, Runner: RunnerSce
 
 const levelScenes = [...new Set(LEVELS.map((l) => l.scene))].map((key) => LEVEL_SCENES[key]);
 
+const requestedStage = import.meta.env.DEV ? new URLSearchParams(location.search).get('testStage') : null;
+const stageIndex = LEVELS.findIndex(({ key }) => key === requestedStage);
+const testRun = requestedStage === 'map' || stageIndex >= 0;
+
+if (testRun) {
+  useTemporaryProgress(Math.max(0, stageIndex));
+  const toolbar = document.querySelector('#test-stage-toolbar');
+  const back = toolbar.querySelector('a');
+  const key = encodeURIComponent(requestedStage);
+  back.href = './characters.html?fromStage=' + key + '#stage-' + key;
+  back.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    event.stopPropagation();
+    back.click();
+  });
+  toolbar.querySelector('span').textContent = requestedStage === 'map' ? 'Карта мира' : LEVELS[stageIndex].title;
+  toolbar.hidden = false;
+}
+
 class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
   preload() { loadArt(this); }
   create() {
     this.scene.launch('Watch');
-    this.scene.start('Title');
+    if (requestedStage === 'map') this.scene.start('Map', { at: 0 });
+    else if (stageIndex >= 0) startLevel(this, stageIndex);
+    else this.scene.start('Title');
   }
 }
 
@@ -54,7 +78,7 @@ const flash = (msg) => {
   setTimeout(() => el.remove(), 1800);
 };
 window.addEventListener('keydown', (e) => {
-  if (e.key !== 'Tab') return;
+  if (testRun || e.key !== 'Tab') return;
   e.preventDefault();
   if (e.repeat || !adminTap(performance.now())) return;
   setAdmin(!isAdmin());

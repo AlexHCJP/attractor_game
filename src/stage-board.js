@@ -64,6 +64,8 @@ export function renderStages() {
   const index = document.querySelector('#stage-index');
   const previews = [];
   const heroPreviews = [];
+  const url = new URL(location.href);
+  const fromStage = url.searchParams.get('fromStage');
   const levels = [{ key: 'map', title: 'Карта мира' }, ...LEVELS];
   for (const [position, level] of levels.entries()) {
     const kit = sceneKits[level.key] ?? {};
@@ -162,7 +164,23 @@ export function renderStages() {
     if (cast.childElementCount) content.append(cast);
     content.append(assets);
     details.append(content);
-    stages.append(details);
+    const entry = node('article', null, 'stage-entry');
+    const launch = node('a', 'Запустить', 'stage-launch');
+    launch.href = './?testStage=' + encodeURIComponent(level.key);
+    launch.setAttribute('aria-label', 'Запустить · ' + level.title);
+    entry.append(details, launch);
+    stages.append(entry);
+    if (level.key === fromStage) {
+      details.open = true;
+      requestAnimationFrame(() => {
+        entry.scrollIntoView({ block: 'start' });
+        launch.focus({ preventScroll: true });
+      });
+    }
+  }
+  if (fromStage !== null) {
+    url.searchParams.delete('fromStage');
+    requestAnimationFrame(() => history.replaceState(history.state, '', url.href));
   }
   return { npcPreviews: previews, heroPreviews };
 }
