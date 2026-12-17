@@ -29,11 +29,7 @@ export function drawEnemy(scene, x, y, e) {
     return { box, height: 60 };
   }
   const box = drawFigure(scene, x, y, e, { scale: 2.5, flip: true });
-  if (e.hat) {
-    // Hat drawn in figure coordinates (head at 4..12, top at 0).
-    box.add([r(1, -1, 14, 2, 0x111111), r(4, -7, 8, 6, 0x111111), r(4, -3, 8, 1, 0xc0392b)]);
-  }
-  return { box, height: 64 };
+  return { box, height: box.pose ? 80 : 64 };
 }
 
 function smoke(scene, x, y) {

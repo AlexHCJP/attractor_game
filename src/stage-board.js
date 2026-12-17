@@ -14,7 +14,7 @@ const sceneKits = {
   intro: { backdrop: 'Класс школы', heroes: CAST, props: ['Доска', 'Метки знакомства', 'Счётчик встреч'] },
   runner: { backdrop: 'Улица Алматы', heroes: ['sasha'], props: ['Машины', 'Автобусы', 'Листовки', 'Дорога', 'Вход в школу', 'Счётчик пути'] },
   student: { backdrop: 'Коридор школы' },
-  elder: { backdrop: 'Пустая аудитория', props: ['Шляпа старца', 'Превращение Олега', 'Панель вопросов'], copy: [`Вопросы старца в коде: ${QUESTIONS.length} (черновик)`] },
+  elder: { backdrop: 'Пустая аудитория', props: ['Шляпа в катсцене', 'Превращение Олега', 'Панель вопросов'], copy: [`Вопросы старца в коде: ${QUESTIONS.length} (черновик)`] },
   blackout: { backdrop: 'Офис без света', heroes: ['oleg', 'dasha', 'ivan', 'sultan'], props: ['Столы', 'Фонарь', 'Счётчик', 'Записки', 'Панель с комбинацией'] },
   twoStudents: { backdrop: 'Компьютерный класс', backgroundId: 'twins' },
   lunch: { backdrop: 'Офисная кухня', heroes: ['oleg', 'dinara', 'timur', 'rustam', 'anton', 'ivan', 'dasha', 'artem'], props: ['Стол', 'Бутерброды', 'Ритм-дорожка', 'Метки попадания'] },
@@ -103,7 +103,7 @@ export function renderStages() {
         previews.push({ canvas, npc, isEnemy: Boolean(battle) });
       }
       cast.append(figures);
-      if (battle) list(cast, 'Отдельные спрайты для подготовки', npcs.map(({ id }) => `enemy_${assetIds[id] ?? id}`));
+      if (battle) list(cast, 'Отдельные спрайты для подготовки', npcs.filter(({ id }) => id !== 'elder').map(({ id }) => `enemy_${assetIds[id] ?? id}`));
     }
 
     const assets = node('div');

@@ -24,7 +24,7 @@ export const CHARACTERS = Object.fromEntries([
     { name: 'Молот', fx: slash(0xffb23f) },
     { name: 'Перезагрузка', effect: 'heal', power: 35, line: 'А ты пробовал выключить и включить?', fx: aura(0xffb23f) }),
   c('oleg', 'Олег', 0x6c8cff, 'wizard', 'Мудрый волшебник', 'Саппорт. Знает ответ на любой вопрос. И задаст его тебе.',
-    { name: 'Посох знаний', fx: bolt(0xbfd0ff) },
+    { name: 'Разряд знаний', fx: bolt(0xbfd0ff) },
     { name: 'Код-ревью', effect: 'damage', power: 26, line: 'Давай-ка посмотрим, что ты тут написал...', fx: bolt(0xffffff) }),
   c('ivan', 'Иван', 0x7ad46a, 'king', 'Король', 'Директор. Одним взглядом превращает хаос в план.',
     { name: 'Королевский меч', fx: slash(0xffe066) },

@@ -43,8 +43,8 @@
  },
  "anim_oleg": {
   "body": 80,
-  "frameHeight": 85,
-  "frameWidth": 73,
+  "frameHeight": 83,
+  "frameWidth": 100,
   "frames": 5
  },
  "anim_rustam": {
@@ -75,9 +75,16 @@
   "frameWidth": 47,
   "frames": 1
  },
+ "hero_elder": {
+  "body": 80,
+  "frameHeight": 82,
+  "frameWidth": 38,
+  "frames": 1
+ },
  "hero_oleg": {
-  "frameHeight": 72,
-  "frameWidth": 46,
+  "body": 80,
+  "frameHeight": 83,
+  "frameWidth": 100,
   "frames": 1
  },
  "hero_timur": {

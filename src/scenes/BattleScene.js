@@ -149,7 +149,7 @@ export class BattleScene extends LevelScene {
   showEnemy(v) {
     this.tweens.add({ targets: [v.name, v.bg, v.bar], alpha: 1, duration: 250 });
     // The year pulses on its own; everyone else breathes.
-    if (v.box.list.length > 1) { v.box.home = { x: v.homeX, y: v.homeY }; this.breathe(v.box, v.height); }
+    if (v.box.pose || v.box.list.length > 1) { v.box.home = { x: v.homeX, y: v.homeY }; this.breathe(v.box, v.height); }
   }
 
   /** Oleg spots a hat, runs to it, puts it on and becomes the Eternal Elder. */
