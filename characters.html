@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17191d">
+    <title>Персонажи · Attractor</title>
+    <link rel="stylesheet" href="./src/character-board.css">
+    <script type="module" src="./src/character-board.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <a class="back" href="./">← Attractor: Победить 2026</a>
+        <h1>Персонажи</h1>
+        <p id="summary">Загружаем персонажей…</p>
+      </header>
+      <div class="controls">
+        <label>Показать
+          <select id="filter">
+            <option value="all">Всех персонажей</option>
+            <option value="photo">Без фото</option>
+            <option value="sprite">Без спрайта</option>
+          </select>
+        </label>
+        <label>Игровая поза
+          <select id="pose">
+            <option value="idle">Стойка</option>
+            <option value="windup">Замах</option>
+            <option value="attack">Атака</option>
+            <option value="hurt">Получил удар</option>
+            <option value="win">Победа</option>
+          </select>
+        </label>
+      </div>
+      <p id="empty" hidden>Ни один персонаж не подходит под фильтр.</p>
+      <div id="board" class="board" aria-label="Карточки персонажей"></div>
+    </main>
+    <div id="preview-engine" hidden aria-hidden="true"></div>
+    <template id="character-card">
+      <article class="character">
+        <header class="card-header">
+          <div><h2></h2><p class="role"></p></div>
+          <div class="reorder" role="group">
+            <button type="button" data-move="-1" title="Переместить раньше" aria-label="Переместить раньше">↑</button>
+            <button type="button" data-move="1" title="Переместить позже" aria-label="Переместить позже">↓</button>
+            <span class="grab" title="Перетащить" aria-hidden="true">⠿</span>
+          </div>
+        </header>
+        <div class="comparison">
+          <figure>
+            <div class="media reference">
+              <a hidden target="_blank" rel="noopener"><img loading="lazy" draggable="false" alt=""></a>
+              <span class="missing-photo">Нет фото</span>
+            </div>
+            <figcaption class="reference-caption">Референс</figcaption>
+          </figure>
+          <figure>
+            <div class="media game-look"><canvas role="img"></canvas></div>
+            <figcaption class="sprite-caption">В игре</figcaption>
+          </figure>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>
