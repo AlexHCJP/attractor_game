@@ -24,7 +24,7 @@ const poseNames = {
 const characters = Object.values(CHARACTERS);
 const board = document.querySelector('#board');
 const template = document.querySelector('#character-card');
-const npcPreviews = renderStages();
+const { npcPreviews, heroPreviews } = renderStages();
 const summary = document.querySelector('#summary');
 
 const cards = new Map(characters.map((character, row) => {
@@ -164,6 +164,7 @@ class PreviewScene extends Phaser.Scene {
         for (const { canvas, frame } of previews) paint(canvas, row, frame);
       }
       npcPreviews.forEach(({ canvas }, index) => paint(canvas, characters.length + index, 0));
+      for (const { canvas, id } of heroPreviews) paint(canvas, cards.get(id).row, POSE.idle);
       const all = [...cards.values()];
       summary.textContent = [
         `Персонажей: ${all.length}`,

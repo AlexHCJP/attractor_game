@@ -5,6 +5,11 @@ import { CAST, CHARACTERS } from './data/characters.js';
 import { ITEMS } from './data/items.js';
 import { COURSES, FAKE_COURSES, NAMES, RULES_TEXT } from './data/passport.js';
 import { QUESTIONS } from './data/questions.js';
+import sageHat from './art/prop_sage_hat.png?url';
+
+const screenshots = import.meta.glob('../stage-previews/*.png', {
+  eager: true, query: '?url', import: 'default',
+});
 
 const inventory = ITEMS.map(({ name, count }) => `${name} ×${count}`);
 const battleParts = ['Шкалы здоровья', 'Меню действий', 'Эффекты атак', ...inventory];
@@ -58,6 +63,7 @@ export function renderStages() {
   const stages = document.querySelector('#stage-kits');
   const index = document.querySelector('#stage-index');
   const previews = [];
+  const heroPreviews = [];
   const levels = [{ key: 'map', title: 'Карта мира' }, ...LEVELS];
   for (const [position, level] of levels.entries()) {
     const kit = sceneKits[level.key] ?? {};
@@ -65,7 +71,17 @@ export function renderStages() {
     const heading = position ? `${position}. ${level.title}` : level.title;
     const details = node('details', null, 'stage-kit');
     details.id = `stage-${level.key}`;
-    details.append(node('summary', heading));
+    const summary = node('summary');
+    const screenshot = screenshots['../stage-previews/' + level.key + '.png'];
+    if (screenshot) {
+      const thumbnail = node('img', null, 'stage-thumbnail');
+      thumbnail.src = screenshot;
+      thumbnail.alt = '';
+      thumbnail.loading = 'lazy';
+      summary.append(thumbnail);
+    }
+    summary.append(node('span', heading));
+    details.append(summary);
 
     const link = node('a', heading);
     link.href = `#${details.id}`;
@@ -73,13 +89,28 @@ export function renderStages() {
     index.append(link);
 
     const content = node('div', null, 'stage-content');
+    if (screenshot) {
+      const photo = node('figure', null, 'stage-screenshot');
+      const image = node('img');
+      image.src = screenshot;
+      image.alt = 'Кадр игры · ' + level.title;
+      image.loading = 'lazy';
+      photo.append(image, node('figcaption', 'Сцена в игре: фон, персонажи и интерфейс'));
+      details.append(photo);
+    }
     const cast = node('div');
     const heroes = battle ? [...battle.heroes, ...(battle.guest ? [battle.guest] : [])] : kit.heroes;
     if (heroes?.length) {
       cast.append(node('h4', battle?.guest ? 'Команда и участники сцены' : 'Персонажи'));
-      const team = node('div', null, 'stage-links');
+      const team = node('div', null, 'stage-team');
       for (const id of heroes) {
-        const character = node('a', CHARACTERS[id].name);
+        const character = node('a');
+        const surface = node('span', null, 'media game-look');
+        const canvas = node('canvas');
+        canvas.setAttribute('aria-hidden', 'true');
+        surface.append(canvas);
+        character.append(surface, node('span', CHARACTERS[id].name));
+        heroPreviews.push({ canvas, id });
         character.href = `#character-${id}`;
         team.append(character);
       }
@@ -109,6 +140,14 @@ export function renderStages() {
     const assets = node('div');
     list(assets, 'Фон', kit.backdrop && [`${kit.backdrop} · bg_${kit.backgroundId ?? level.key} · отрисовка в сцене`]);
     list(assets, 'Реквизит и интерфейс', battle ? [...battleParts, ...(kit.props ?? [])] : kit.props);
+    if (level.key === 'elder') {
+      const prop = node('figure', null, 'stage-prop');
+      const image = node('img');
+      image.src = sageHat;
+      image.alt = 'Остроконечная шляпа Старца';
+      prop.append(image, node('figcaption', 'Шляпа в катсцене'));
+      assets.append(prop);
+    }
     list(assets, 'Тексты и данные', kit.copy);
     if (battle) {
       const dialogue = [battle.intro, battle.afterCutscene, battle.outro].flatMap((lines) => lines ?? []);
@@ -125,5 +164,5 @@ export function renderStages() {
     details.append(content);
     stages.append(details);
   }
-  return previews;
+  return { npcPreviews: previews, heroPreviews };
 }

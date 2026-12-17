@@ -91,5 +91,10 @@
   "frameHeight": 72,
   "frameWidth": 56,
   "frames": 1
+ },
+ "prop_sage_hat": {
+  "frameHeight": 36,
+  "frameWidth": 46,
+  "frames": 1
  }
 }

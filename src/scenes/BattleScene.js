@@ -156,9 +156,8 @@ export class BattleScene extends LevelScene {
   async hatScene() {
     const oleg = this.guestBox;
     const v = this.enemyViews[0];
-    const r = (px, py, w, h, c) => this.add.rectangle(px, py, w, h, c).setOrigin(0);
-    const hat = this.add.container(v.x - 8, -20, [r(0, 6, 16, 3, 0x111111), r(3, 0, 10, 7, 0x111111), r(3, 4, 10, 2, 0xc0392b)]).setDepth(5);
-    await this.tween({ targets: hat, y: FEET - 9, duration: 600, ease: 'Bounce.out' });
+    const hat = this.add.image(v.x, -20, 'prop_sage_hat', 0).setOrigin(0.5, 1).setDepth(5);
+    await this.tween({ targets: hat, y: FEET, duration: 600, ease: 'Bounce.out' });
     beep(220, 0.08);
     await this.dialog.say('oleg', 'Шляпа! Моя шляпа!');
 
@@ -171,7 +170,7 @@ export class BattleScene extends LevelScene {
     oleg.setScale(HERO_SCALE);
 
     // Hat on.
-    await this.tween({ targets: hat, x: oleg.x + 4, y: oleg.y - 8, duration: 350, ease: 'Quad.out' });
+    await this.tween({ targets: hat, x: oleg.x + 8 * HERO_SCALE, y: oleg.y - 8, duration: 350, ease: 'Quad.out' });
     beep(660, 0.1, { type: 'triangle' }); beep(880, 0.15, { type: 'triangle', at: 0.1 });
     this.cameras.main.flash(300, 108, 140, 255);
     await this.tween({ targets: [oleg, hat], alpha: 0, duration: 250 });
