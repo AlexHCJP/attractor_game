@@ -66,7 +66,6 @@ export function renderStages() {
     const details = node('details', null, 'stage-kit');
     details.id = `stage-${level.key}`;
     details.append(node('summary', heading));
-    details.open = position === 1 || location.hash === `#${details.id}`;
 
     const link = node('a', heading);
     link.href = `#${details.id}`;
