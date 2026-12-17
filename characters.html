@@ -15,26 +15,18 @@
         <h1>Персонажи</h1>
         <p id="summary">Загружаем персонажей…</p>
       </header>
-      <div class="controls">
-        <label>Показать
-          <select id="filter">
-            <option value="all">Всех персонажей</option>
-            <option value="photo">Без фото</option>
-            <option value="sprite">Без спрайта</option>
-          </select>
-        </label>
-        <label>Игровая поза
-          <select id="pose">
-            <option value="idle">Стойка</option>
-            <option value="windup">Замах</option>
-            <option value="attack">Атака</option>
-            <option value="hurt">Получил удар</option>
-            <option value="win">Победа</option>
-          </select>
-        </label>
-      </div>
-      <p id="empty" hidden>Ни один персонаж не подходит под фильтр.</p>
-      <div id="board" class="board" aria-label="Карточки персонажей"></div>
+      <nav class="board-nav" aria-label="Разделы доски">
+        <a href="#stage-kits">Этапы игры</a>
+        <a href="#roster">Персонажи</a>
+      </nav>
+      <section id="stage-kits" aria-labelledby="stages-heading">
+        <h2 class="section-title" id="stages-heading">Этапы игры</h2>
+        <nav class="stage-links" id="stage-index" aria-label="Этапы игры"></nav>
+      </section>
+      <section id="roster" aria-labelledby="roster-heading">
+        <h2 class="section-title" id="roster-heading">Персонажи</h2>
+        <div id="board" class="board"></div>
+      </section>
     </main>
     <div id="preview-engine" hidden aria-hidden="true"></div>
     <template id="character-card">
@@ -55,10 +47,7 @@
             </div>
             <figcaption class="reference-caption">Референс</figcaption>
           </figure>
-          <figure>
-            <div class="media game-look"><canvas role="img"></canvas></div>
-            <figcaption class="sprite-caption">В игре</figcaption>
-          </figure>
+          <div class="poses"></div>
         </div>
       </article>
     </template>
