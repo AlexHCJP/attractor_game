@@ -156,7 +156,7 @@ export class BattleScene extends LevelScene {
   async hatScene() {
     const oleg = this.guestBox;
     const v = this.enemyViews[0];
-    const hat = this.add.image(v.x, -20, 'prop_sage_hat', 0).setOrigin(0.5, 1).setDepth(5);
+    const hat = this.add.image(v.x, -20, this.def.enemies[0].hat, 0).setOrigin(0.5, 1).setDepth(5);
     await this.tween({ targets: hat, y: FEET, duration: 600, ease: 'Bounce.out' });
     beep(220, 0.08);
     await this.dialog.say('oleg', 'Шляпа! Моя шляпа!');

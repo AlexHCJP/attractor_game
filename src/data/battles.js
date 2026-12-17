@@ -27,7 +27,7 @@ export const BATTLES = {
     cutscene: 'hat',
     heroes: ['dinara', 'rustam', 'artem'],
     enemies: [{
-      id: 'elder', ...ELDER, color: 0x6c8cff, look: 'person', hp: 180, special: 'questions',
+      id: 'elder', ...ELDER, color: 0x6c8cff, look: 'person', hat: 'prop_sage_hat', hp: 180, special: 'questions',
       attacks: [{ name: 'Разряд мудрости', power: 16, line: 'Учите матчасть!' }],
     }],
     intro: [

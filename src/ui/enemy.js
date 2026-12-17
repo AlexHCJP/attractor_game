@@ -28,7 +28,13 @@ export function drawEnemy(scene, x, y, e) {
     const box = scene.add.container(0, 0, [t]);
     return { box, height: 60 };
   }
-  const box = drawFigure(scene, x, y, e, { scale: 2.5, flip: true });
+  const hasHat = e.hat && scene.textures.exists(e.hat);
+  const box = drawFigure(scene, x, y, e, { scale: hasHat ? 2 : 2.5, flip: true });
+  if (hasHat) {
+    const hat = scene.add.image(8, -4, e.hat, 0).setOrigin(0.5, 1).setScale(0.31).setFlipX(true);
+    box.add(hat);
+    return { box, height: 80 };
+  }
   return { box, height: box.pose ? 80 : 64 };
 }
 

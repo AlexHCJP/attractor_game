@@ -19,7 +19,7 @@ const sceneKits = {
   intro: { backdrop: 'Класс школы', heroes: CAST, props: ['Доска', 'Метки знакомства', 'Счётчик встреч'] },
   runner: { backdrop: 'Улица Алматы', heroes: ['sasha'], props: ['Машины', 'Автобусы', 'Листовки', 'Дорога', 'Вход в школу', 'Счётчик пути'] },
   student: { backdrop: 'Коридор школы' },
-  elder: { backdrop: 'Пустая аудитория', props: ['Шляпа в катсцене', 'Превращение Олега', 'Панель вопросов'], copy: [`Вопросы старца в коде: ${QUESTIONS.length} (черновик)`] },
+  elder: { backdrop: 'Пустая аудитория', props: ['Шляпа Старца в катсцене и в бою', 'Превращение Олега', 'Панель вопросов'], copy: [`Вопросы старца в коде: ${QUESTIONS.length} (черновик)`] },
   blackout: { backdrop: 'Офис без света', heroes: ['oleg', 'dasha', 'ivan', 'sultan'], props: ['Столы', 'Фонарь', 'Счётчик', 'Записки', 'Панель с комбинацией'] },
   twoStudents: { backdrop: 'Компьютерный класс', backgroundId: 'twins' },
   lunch: { backdrop: 'Офисная кухня', heroes: ['oleg', 'dinara', 'timur', 'rustam', 'anton', 'ivan', 'dasha', 'artem'], props: ['Стол', 'Бутерброды', 'Ритм-дорожка', 'Метки попадания'] },
@@ -147,7 +147,7 @@ export function renderStages() {
       const image = node('img');
       image.src = sageHat;
       image.alt = 'Остроконечная шляпа Старца';
-      prop.append(image, node('figcaption', 'Шляпа в катсцене'));
+      prop.append(image, node('figcaption', 'Шляпа Старца в катсцене и в бою'));
       assets.append(prop);
     }
     list(assets, 'Тексты и данные', kit.copy);
