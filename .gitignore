@@ -2,4 +2,3 @@ node_modules
 dist
 .superpowers
 .env.local
-art_raw
