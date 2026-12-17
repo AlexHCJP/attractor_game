@@ -33,7 +33,7 @@ export const CHARACTERS = Object.fromEntries([
     { name: 'Стрела', fx: shot(0xd8c08a, '->') },
     { name: 'Рекурсия', effect: 'multi', power: 6, hits: 4, line: 'Чтобы понять рекурсию, надо понять рекурсию.', fx: shot(0x5fd38a, '->') }),
   c('sultan', 'Султан', 0xe0a050, 'dwarf', 'Гном-воин', 'Саппорт. Отвечает раньше, чем ты нажал «отправить».',
-    { name: 'Топор', fx: shot(0xcccccc, 'T', true) },
+    { name: 'Клубника', fx: shot(0xe04453) },
     { name: 'Тикет закрыт', effect: 'heal', power: 30, line: 'Решено. Следующий!', fx: aura(0xe0a050) }),
   c('artem', 'Артём', 0x3776ab, 'druid', 'Друид-змеезаклинатель', 'Преподаватель AI и Python. Нейросеть уже спросила у него совета.',
     { name: 'Укус питона', fx: shot(0x4fd04f, 'py') },

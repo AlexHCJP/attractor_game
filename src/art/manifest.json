@@ -55,8 +55,8 @@
  },
  "anim_sultan": {
   "body": 80,
-  "frameHeight": 85,
-  "frameWidth": 59,
+  "frameHeight": 82,
+  "frameWidth": 76,
   "frames": 5
  },
  "anim_timur": {
