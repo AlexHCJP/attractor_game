@@ -1,0 +1,47 @@
+import Phaser from 'phaser';
+import { drawFigure } from './figure.js';
+import { text } from './text.js';
+
+/** Draws a battle enemy with its feet at (x, y). Returns { box, height }. */
+export function drawEnemy(scene, x, y, e) {
+  const r = (px, py, w, h, c) => scene.add.rectangle(px, py, w, h, c).setOrigin(0);
+  if (e.look === 'cigarette') {
+    const parts = [r(0, 0, 12, 58, 0xf2f2f2), r(0, 44, 12, 14, 0xe0a050), r(0, -4, 12, 5, 0xff6a2a)];
+    const box = scene.add.container(x - 6, y - 58, parts);
+    smoke(scene, x, y - 66);
+    return { box, height: 70 };
+  }
+  if (e.look === 'iqos') {
+    const parts = [r(0, 0, 16, 56, 0x4a4a58), r(2, 2, 12, 52, 0x6a6a7a), r(6, 10, 4, 4, 0x3fa9ff)];
+    return { box: scene.add.container(x - 8, y - 56, parts), height: 60 };
+  }
+  if (e.look === 'puma') {
+    const parts = [r(0, 0, 26, 46, 0xd04ad9), r(3, 3, 20, 14, 0xff9de8), r(9, -6, 8, 7, 0x333344)];
+    const box = scene.add.container(x - 13, y - 46, parts);
+    box.add(text(scene, 13, 30, 'ПУМА', { origin: 0.5, color: 0xffffff }));
+    smoke(scene, x, y - 54);
+    return { box, height: 56 };
+  }
+  if (e.look === 'year') {
+    const t = text(scene, x, y - 30, '2026', { origin: 0.5, size: 32, color: 0xff4d4d });
+    scene.tweens.add({ targets: t, scale: 1.08, yoyo: true, repeat: -1, duration: 500, ease: 'Sine.inOut' });
+    const box = scene.add.container(0, 0, [t]);
+    return { box, height: 60 };
+  }
+  const box = drawFigure(scene, x, y, e, { scale: 2.5, flip: true });
+  if (e.hat) {
+    // Hat drawn in figure coordinates (head at 4..12, top at 0).
+    box.add([r(1, -1, 14, 2, 0x111111), r(4, -7, 8, 6, 0x111111), r(4, -3, 8, 1, 0xc0392b)]);
+  }
+  return { box, height: 64 };
+}
+
+function smoke(scene, x, y) {
+  scene.time.addEvent({
+    delay: 450, loop: true,
+    callback: () => {
+      const p = scene.add.rectangle(x + Phaser.Math.Between(-3, 3), y, 4, 4, 0xbbbbbb, 0.6);
+      scene.tweens.add({ targets: p, y: y - 30, alpha: 0, duration: 1600, onComplete: () => p.destroy() });
+    },
+  });
+}
