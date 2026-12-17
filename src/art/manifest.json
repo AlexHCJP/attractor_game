@@ -61,8 +61,8 @@
  },
  "anim_timur": {
   "body": 80,
-  "frameHeight": 83,
-  "frameWidth": 59,
+  "frameHeight": 88,
+  "frameWidth": 68,
   "frames": 5
  },
  "hero_anton": {
