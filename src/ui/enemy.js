@@ -31,7 +31,12 @@ export function drawEnemy(scene, x, y, e) {
   const hasHat = e.hat && scene.textures.exists(e.hat);
   const box = drawFigure(scene, x, y, e, { scale: hasHat ? 2 : 2.5, flip: true });
   if (hasHat) {
-    const hat = scene.add.image(8, -4, e.hat, 0).setOrigin(0.5, 1).setScale(0.31).setFlipX(true);
+    if (box.pose) {
+      const [sprite] = box.list;
+      // Hide the crown of the hair behind the lowered brim.
+      sprite.setCrop(0, 14, sprite.width, sprite.height - 14);
+    }
+    const hat = scene.add.image(8, 0.5, e.hat, 0).setOrigin(0.5, 1).setScale(0.36, 0.31).setFlipX(true);
     box.add(hat);
     return { box, height: 80 };
   }

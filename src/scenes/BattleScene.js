@@ -170,7 +170,7 @@ export class BattleScene extends LevelScene {
     oleg.setScale(HERO_SCALE);
 
     // Hat on.
-    await this.tween({ targets: hat, x: oleg.x + 8 * HERO_SCALE, y: oleg.y - 8, duration: 350, ease: 'Quad.out' });
+    await this.tween({ targets: hat, x: oleg.x + 8 * HERO_SCALE, y: oleg.y - 2, scaleX: 0.72, scaleY: 0.62, duration: 350, ease: 'Quad.out' });
     beep(660, 0.1, { type: 'triangle' }); beep(880, 0.15, { type: 'triangle', at: 0.1 });
     this.cameras.main.flash(300, 108, 140, 255);
     await this.tween({ targets: [oleg, hat], alpha: 0, duration: 250 });
