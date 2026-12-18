@@ -1,6 +1,6 @@
 import { LEVELS, RUNNER_HERO } from './data/levels.js';
 import { BATTLES } from './data/battles.js';
-import { ALLEY } from './data/alley.js';
+import { ALLEY, ALLEY_WALKER, FAREWELL_ARROW, FAREWELL_LINES } from './data/alley.js';
 import { CAST, CHARACTERS, MAP_PARTY } from './data/characters.js';
 import { APPLICANTS, CLASSROOM_POSE, CLASSROOM_STUDENT, TEACHERS } from './data/npcs.js';
 import { MAP_ART } from './data/map-art.js';
@@ -30,7 +30,7 @@ const sceneKits = {
   elder: { backdrop: 'Пустая аудитория', props: ['Шляпа Старца в катсцене и в бою', 'Превращение Олега', 'Панель вопросов'], copy: [`Вопросы старца в коде: ${QUESTIONS.length} (черновик)`] },
   blackout: { backdrop: 'Офис без света', screenshotCaption: 'Комната после включения света', heroes: ['oleg', 'dasha', 'ivan', 'sultan'], props: ['Столы', 'Фонарь', 'Счётчик', 'Записки', 'Панель с комбинацией'] },
   twoStudents: { backdrop: 'Компьютерный класс', backgroundId: 'twins' },
-  lunch: { backdrop: 'Офисная кухня', heroes: ['oleg', 'dinara', 'timur', 'rustam', 'anton', 'ivan', 'dasha', 'artem'], props: ['Стол', 'Бутерброды', 'Ритм-дорожка', 'Метки попадания'] },
+  lunch: { backdrop: 'Офисная кухня', heroes: ['oleg', 'dinara', 'timur', 'rustam', 'anton', 'ivan', 'dasha', 'artem'], props: ['Стол', 'Бургеры', 'Ритм-дорожка', 'Метки попадания'] },
   passport: {
     backdrop: 'Приёмная комиссия',
     npcs: APPLICANTS,
@@ -44,8 +44,8 @@ const sceneKits = {
     props: ['Четыре аудитории', 'Экраны', 'Парты', 'Поднятые руки', 'Проблемы с трансляцией', 'Таймер смены'],
   },
   alley: {
-    backdrop: 'Аллея ночью', heroes: ['dasha'],
-    props: ['Дорожка', 'Фонари', 'Статуи на постаментах', 'Именные таблички'],
+    backdrop: 'Аллея ночью', heroes: [ALLEY_WALKER],
+    props: ['Дорожка', 'Фонари', 'Статуи на постаментах', 'Таблички', 'Прощальная доска', 'Финальная анимация Динары'],
   },
   boss: { backdrop: 'Арена 2026', props: ['Фазы босса', 'Реплики переходов'] },
   finale: { backdrop: 'Новогоднее небо', heroes: CAST, props: ['Конфетти', 'Групповой выход', 'Титры'] },
@@ -215,11 +215,21 @@ export function renderStages() {
       }));
       assets.append(script);
     }
+    if (level.key === 'lunch') {
+      const figure = node('figure', null, 'stage-strip');
+      const image = node('img');
+      image.src = artUrl('prop_lunch_burger');
+      image.alt = 'Бургер в трёх состояниях';
+      image.loading = 'lazy';
+      figure.append(image, node('figcaption', 'Целый бургер и два укуса'));
+      assets.append(figure);
+    }
     if (level.key === 'alley') {
+      list(assets, 'Надписи на доске', [...FAREWELL_LINES, FAREWELL_ARROW]);
       const gallery = node('section', null, 'stage-statues');
       gallery.append(node('h4', 'Статуи Аллеи героев'));
       const figures = node('div', null, 'statue-grid');
-      for (const { id, name, team } of ALLEY) {
+      for (const { id, name, team, note } of ALLEY) {
         const figure = node('figure');
         figure.dataset.statue = id;
         const surface = node('div', null, 'media game-look');
@@ -234,7 +244,8 @@ export function renderStages() {
           surface.append(node('span', 'Нет спрайта'));
         }
         const caption = node('figcaption');
-        caption.append(node('strong', name), node('span', team));
+        caption.append(node('strong', name));
+        if (note || team) caption.append(node('span', note ?? team));
         figure.append(surface, caption);
         figures.append(figure);
       }

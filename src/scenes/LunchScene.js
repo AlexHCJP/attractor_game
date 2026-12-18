@@ -44,9 +44,8 @@ export class LunchScene extends LevelScene {
     this.add.rectangle(20, 190, W - 40, 5, 0xb58053).setOrigin(0);
     this.add.rectangle(22, 204, W - 44, 3, 0x64402d).setOrigin(0);
     this.eaters = diners.map(({ x, fig }) => {
-      const bread = this.add.rectangle(x + 10, 186, 18, 8, 0xe8c27a).setOrigin(0.5);
-      const fill = this.add.rectangle(x + 10, 186, 18, 3, 0x7ad46a).setOrigin(0.5);
-      return { fig, bread, fill, baseY: fig.y };
+      const burger = this.add.image(x + 10, 186, 'prop_lunch_burger', 0).setDisplaySize(20, 15);
+      return { fig, burger, baseY: fig.y };
     });
     text(this, 8, 8, 'Обед', { color: C.accent });
     this.add.rectangle(0, LANE_Y - 10, W, 20, 0x000000, 0.35).setOrigin(0);
@@ -56,7 +55,7 @@ export class LunchScene extends LevelScene {
     hint(this, 8, H - 14, [['confirm', 'кусь!']]);
 
     await new Dialog(this).lines([
-      ['dasha', 'Обед! Бутерброды на всех.'],
+      ['dasha', 'Обед! Бургеры на всех.'],
       [null, 'Кусайте в такт: жми, когда кружок дойдёт до зелёной линии.'],
       [null, 'Длинную полоску — зажми и держи до конца. Красные идут парой, быстро!'],
     ]);
@@ -135,11 +134,11 @@ export class LunchScene extends LevelScene {
   chew() {
     const total = this.notes.length;
     this.bites = Math.min(total, this.bites + 1);
-    const left = 1 - this.bites / total;
-    this.eaters.forEach((e) => {
-      e.bread.width = 18 * left; e.fill.width = 18 * left;
-      this.tweens.add({ targets: e.fig, y: e.baseY + 2, yoyo: true, duration: 70 });
-    });
+    const frame = Math.min(2, Math.floor(3 * this.bites / total));
+    for (const { fig, burger, baseY } of this.eaters) {
+      burger.setFrame(frame).setVisible(this.bites < total);
+      this.tweens.add({ targets: fig, y: baseY + 2, yoyo: true, duration: 70 });
+    }
   }
 
   mark(msg, color) {

@@ -1,3 +1,7 @@
+export const ALLEY_WALKER = 'dinara';
+export const FAREWELL_LINES = ['ПОКА,', 'ИЛЬЯ,', 'ТАЯ,', 'ДЖАНИБЕК,', 'САНЖАР,', 'ЖАННА'];
+export const FAREWELL_ARROW = 'ЗАПЯТАЯ';
+
 export const ALLEY = [
   { id: 'kirill', name: 'Кирилл', team: 'Продажи' },
   { id: 'sasha', name: 'Саша', team: 'Продажи' },
@@ -9,4 +13,6 @@ export const ALLEY = [
   { id: 'taya', name: 'Тая', team: 'Саппорт' },
   { id: 'dzhanibek', name: 'Джанибек', team: 'Саппорт' },
   { id: 'ilya', name: 'Илья', team: 'Саппорт' },
+  { id: 'vadim', name: '???', note: 'Отработал 0 дней' },
+  { id: 'agabi', name: 'Агаби' },
 ];
