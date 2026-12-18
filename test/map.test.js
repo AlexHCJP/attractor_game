@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { step, MAP_POINTS } from '../src/core/map.js';
+import { step, MAP_DISTANCES, MAP_POINTS, roadPosition } from '../src/core/map.js';
 import { LEVELS } from '../src/data/levels.js';
 import { completeLevel } from '../src/core/flow.js';
 
@@ -12,6 +12,15 @@ test('walking stays within the open levels', () => {
   expect(step(3, +1, 3)).toBe(3);   // the next one is locked
   expect(step(0, -1, 3)).toBe(0);
   expect(step(2, -1, 3)).toBe(1);
+});
+
+test('the formation follows the road around a bend', () => {
+  const bend = MAP_DISTANCES[5];
+  expect(roadPosition(bend)).toEqual(MAP_POINTS[5]);
+  const [bridgeX, bridgeY] = roadPosition(bend - 26);
+  expect(bridgeX).toBeLessThan(432);
+  expect(bridgeY).toBeGreaterThan(134);
+  expect(roadPosition(bend + 26)).toEqual([406, 134]);
 });
 
 const fakeScene = () => { const calls = []; return { calls, scene: { start: (key, data) => calls.push([key, data]) } }; };

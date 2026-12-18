@@ -11,6 +11,9 @@ export function loadArt(scene) {
   }
 }
 
+const enemyAssetIds = { twinA: 'student_a', twinB: 'student_b', cig: 'cigarette', year: 'year2026' };
+export const enemyArtKey = (id) => 'enemy_' + (enemyAssetIds[id] ?? id);
+
 /** Height of a typical frame's figure, in texture pixels (frames may be taller). */
 export const bodyHeight = (key) => manifest[key]?.body ?? manifest[key]?.frameHeight;
 

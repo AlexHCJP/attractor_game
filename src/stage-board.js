@@ -1,10 +1,11 @@
-import { LEVELS } from './data/levels.js';
+import { LEVELS, RUNNER_HERO } from './data/levels.js';
 import { BATTLES } from './data/battles.js';
 import { ALLEY } from './data/alley.js';
-import { CAST, CHARACTERS } from './data/characters.js';
+import { CAST, CHARACTERS, MAP_PARTY } from './data/characters.js';
 import { ITEMS } from './data/items.js';
 import { COURSES, FAKE_COURSES, NAMES, RULES_TEXT } from './data/passport.js';
 import { QUESTIONS } from './data/questions.js';
+import { enemyArtKey } from './ui/art.js';
 import sageHat from './art/prop_sage_hat.png?url';
 
 const screenshots = import.meta.glob('../stage-previews/*.png', {
@@ -17,11 +18,10 @@ const statueImages = import.meta.glob('./art/statue_*.png', {
 
 const inventory = ITEMS.map(({ name, count }) => `${name} ×${count}`);
 const battleParts = ['Шкалы здоровья', 'Меню действий', 'Эффекты атак', ...inventory];
-const assetIds = { twinA: 'student_a', twinB: 'student_b', cig: 'cigarette', year: 'year2026' };
 const sceneKits = {
-  map: { backdrop: 'Карта мира', heroes: ['sasha'], props: ['Точки этапов', 'Дороги', 'Река и мост', 'Замок', 'Дома', 'Иконки этапов'] },
+  map: { backdrop: 'Карта мира', heroes: MAP_PARTY, props: ['Точки этапов', 'Дороги', 'Река и мост', 'Замок', 'Дома', 'Иконки этапов'] },
   intro: { backdrop: 'Класс школы', heroes: CAST, props: ['Доска', 'Метки знакомства', 'Счётчик встреч'] },
-  runner: { backdrop: 'Улица Алматы', heroes: ['sasha'], props: ['Машины', 'Автобусы', 'Листовки', 'Дорога', 'Вход в школу', 'Счётчик пути'] },
+  runner: { backdrop: 'Улица Алматы', heroes: [RUNNER_HERO], props: ['Машины', 'Автобусы', 'Листовки', 'Дорога', 'Вход в школу', 'Счётчик пути'] },
   student: { backdrop: 'Коридор школы' },
   elder: { backdrop: 'Пустая аудитория', props: ['Шляпа Старца в катсцене и в бою', 'Превращение Олега', 'Панель вопросов'], copy: [`Вопросы старца в коде: ${QUESTIONS.length} (черновик)`] },
   blackout: { backdrop: 'Офис без света', heroes: ['oleg', 'dasha', 'ivan', 'sultan'], props: ['Столы', 'Фонарь', 'Счётчик', 'Записки', 'Панель с комбинацией'] },
@@ -139,7 +139,7 @@ export function renderStages() {
         previews.push({ canvas, npc, isEnemy: Boolean(battle) });
       }
       cast.append(figures);
-      if (battle) list(cast, 'Отдельные спрайты для подготовки', npcs.filter(({ id }) => id !== 'elder').map(({ id }) => `enemy_${assetIds[id] ?? id}`));
+      if (battle) list(cast, 'Спрайты противников', npcs.map(({ id }) => id === 'elder' ? 'hero_elder' : enemyArtKey(id)));
     }
 
     const assets = node('div');

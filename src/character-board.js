@@ -147,7 +147,7 @@ class PreviewScene extends Phaser.Scene {
 
     npcPreviews.forEach(({ npc, isEnemy }, index) => {
       const feet = (characters.length + index) * tile + 82;
-      if (isEnemy) drawEnemy(this, tile / 2, feet, npc);
+      if (isEnemy) drawEnemy(this, tile / 2, feet, npc, { maxWidth: tile - 12 });
       else drawFigure(this, tile / 2, feet, npc, { scale: 2.4 });
     });
 

@@ -85,4 +85,6 @@ export const CHARACTERS = Object.fromEntries([
 export const initials = (name) => name.trim().split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 
 /** The people met in the intro, in order. */
+export const MAP_PARTY = ['timur', 'dinara', 'sultan', 'ivan'];
+
 export const CAST = ['dinara', 'anton', 'timur', 'oleg', 'ivan', 'nurbol', 'sultan', 'artem', 'dasha', 'irina', 'alexander', 'rustam', 'milana', 'nikita', 'davidlee', 'nurasyl'];

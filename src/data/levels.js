@@ -1,3 +1,5 @@
+export const RUNNER_HERO = 'sultan';
+
 // The game in order. `scene` is a Phaser scene key; `data` goes to its init().
 export const LEVELS = [
   { key: 'intro', scene: 'Intro', title: 'Знакомство' },

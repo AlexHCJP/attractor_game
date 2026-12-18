@@ -107,6 +107,48 @@
   "frameWidth": 94,
   "frames": 5
  },
+ "enemy_cigarette": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 50,
+  "frames": 1
+ },
+ "enemy_iqos": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 48,
+  "frames": 1
+ },
+ "enemy_puma": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 76,
+  "frames": 1
+ },
+ "enemy_student": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 36,
+  "frames": 1
+ },
+ "enemy_student_a": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 36,
+  "frames": 1
+ },
+ "enemy_student_b": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 32,
+  "frames": 1
+ },
+ "enemy_year2026": {
+  "body": 70,
+  "frameHeight": 72,
+  "frameWidth": 138,
+  "frames": 1
+ },
  "hero_anton": {
   "body": 80,
   "frameHeight": 104,
