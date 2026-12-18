@@ -7,18 +7,18 @@ import { QUESTIONS } from '../data/questions.js';
 import { createBattle, act, enemyTurn, answerQuestion } from '../core/battle.js';
 import { input } from '../core/input.js';
 import { beep } from '../core/sfx.js';
-import { drawFigure } from '../ui/figure.js';
+import { drawFigure, footShadow } from '../ui/figure.js';
 import { drawEnemy } from '../ui/enemy.js';
 import { Dialog } from '../ui/dialog.js';
 import { Menu } from '../ui/menu.js';
 import { text, hint } from '../ui/text.js';
 import { LEVELS } from '../data/levels.js';
 import { W, H, C } from '../ui/theme.js';
-import { POSE } from '../ui/art.js';
+import { drawBackdrop, POSE } from '../ui/art.js';
 
 const PANEL_Y = 196;
 const FEET = 176;
-const HERO_SPOTS = [[46, 112], [92, 132], [46, 160], [92, 180]];
+const HERO_SPOTS = [[55, 156], [120, 157], [30, 187], [96, 186]];
 const HERO_SCALE = 1.5;
 const TARGETED = ['damage', 'stun', 'multi', 'drain'];
 const ON_HEROES = ['heal', 'healAll', 'shield'];
@@ -36,7 +36,9 @@ export class BattleScene extends LevelScene {
     this.run = run;
     this.events.once('shutdown', () => { run.over = true; });
     this.cameras.main.setBackgroundColor(this.def.bg);
-    this.add.rectangle(0, 120, W, PANEL_Y - 120, 0x000000, 0.25).setOrigin(0);
+    const backdrop = LEVELS[this.levelIndex].key;
+    drawBackdrop(this, backdrop === 'twoStudents' ? 'twins' : backdrop);
+    this.add.rectangle(0, 120, W, PANEL_Y - 120, 0x000000, 0.18).setOrigin(0);
     text(this, 8, 6, LEVELS[this.levelIndex].title, { color: C.accent });
 
     // Heroes; a guest (Oleg before the hat) stands first and later leaves the team.
@@ -100,6 +102,7 @@ export class BattleScene extends LevelScene {
   hero(id, spot) {
     const [x, y] = HERO_SPOTS[spot];
     const box = drawFigure(this, x, y, id, { scale: HERO_SCALE });
+    box.addAt(footShadow(this, 8, 24.5, 14), 0);
     box.home = { x: box.x, y: box.y };
     box.h = 24 * HERO_SCALE;
     box.setX(-40 - spot * 26);   // off screen until the entrance

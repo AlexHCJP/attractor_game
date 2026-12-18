@@ -1,6 +1,7 @@
 import { LevelScene } from './LevelScene.js';
 import { CHARACTERS, CAST } from '../data/characters.js';
-import { drawFigure } from '../ui/figure.js';
+import { drawBackdrop } from '../ui/art.js';
+import { drawFigure, footShadow } from '../ui/figure.js';
 import { Dialog } from '../ui/dialog.js';
 import { text, hint } from '../ui/text.js';
 import { input } from '../core/input.js';
@@ -14,7 +15,7 @@ export class IntroScene extends LevelScene {
 
   async create() {
     this.cameras.main.setBackgroundColor(0x1d1d33);
-    this.add.rectangle(0, 150, W, H - 150, 0x2b2238).setOrigin(0);           // floor
+    if (!drawBackdrop(this, 'intro')) this.add.rectangle(0, 150, W, H - 150, 0x2b2238).setOrigin(0);           // floor
     this.add.rectangle(150, 18, 180, 44, 0xe8e8f0).setOrigin(0).setStrokeStyle(3, 0x777799); // whiteboard
     text(this, 240, 32, 'ATTRACTOR', { origin: 0.5, color: 0x101018 });
     text(this, 240, 46, 'кабинет 2026', { origin: 0.5, color: 0x55557a });
@@ -23,9 +24,10 @@ export class IntroScene extends LevelScene {
     this.index = 0;
     this.met = new Set();
     this.people = CAST.map((id, i) => {
-      const x = 36 + (i % PER_ROW) * 58;
-      const y = 118 + Math.floor(i / PER_ROW) * 74;
-      const fig = drawFigure(this, x, y, id, { label: true, scale: 1.5 });
+      const x = 52 + (i % PER_ROW) * 54;
+      const y = 146 + Math.floor(i / PER_ROW) * 73;
+      footShadow(this, x, y + 1);
+      const fig = drawFigure(this, x, y, id, { label: true, scale: 1.4 });
       if (i % 2) fig.list.at(-1).y += 9;   // stagger names so long ones don't touch
       return fig;
     });

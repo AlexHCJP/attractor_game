@@ -1,16 +1,16 @@
 // Бои. Реплики — ЧЕРНОВИКИ: TODO заказчик.
 // look: person | cigarette | iqos | puma | year. Говорящий в intro/outro:
 // id персонажа, объект { name, color } или null (рассказчик).
-const STUDENT = { name: 'Злой студент', color: 0xd94a4a };
-const ELDER = { name: 'Вечный старец', color: 0x6c8cff };
-const YEAR = { name: '2026', color: 0xff4d4d };
+const STUDENT = { id: 'student', name: 'Злой студент', color: 0xd94a4a };
+const ELDER = { id: 'elder', name: 'Вечный старец', color: 0x6c8cff };
+const YEAR = { id: 'year', name: '2026', color: 0xff4d4d };
 
 export const BATTLES = {
   student: {
     bg: 0x1b2433,
     heroes: ['timur', 'sultan', 'irina', 'milana'],
     enemies: [{
-      id: 'student', ...STUDENT, look: 'person', hp: 50,
+      ...STUDENT, look: 'person', hp: 50,
       attacks: [
         { name: 'Чужой код', power: 18, line: 'Это я сам написал, честно!' },
         { name: 'Перенос дедлайна', power: 14, line: 'А можно сдать в следующем году?' },
@@ -27,7 +27,7 @@ export const BATTLES = {
     cutscene: 'hat',
     heroes: ['dinara', 'rustam', 'artem'],
     enemies: [{
-      id: 'elder', ...ELDER, color: 0x6c8cff, look: 'person', hat: 'prop_sage_hat', hp: 180, special: 'questions',
+      ...ELDER, color: 0x6c8cff, look: 'person', hat: 'prop_sage_hat', hp: 180, special: 'questions',
       attacks: [{ name: 'Разряд мудрости', power: 16, line: 'Учите матчасть!' }],
     }],
     intro: [
@@ -72,7 +72,7 @@ export const BATTLES = {
     bg: 0x170b14,
     heroes: ['ivan', 'dinara', 'oleg', 'dasha'],
     enemies: [{
-      id: 'year', ...YEAR, look: 'year', hp: 380,
+      ...YEAR, look: 'year', hp: 380,
       attacks: [
         { name: 'Понедельник', power: 18, line: 'Опять понедельник!' },
         { name: 'Дедлайн', power: 22, line: 'Сдать нужно вчера!' },

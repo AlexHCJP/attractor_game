@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import Sortable from 'sortablejs';
 import { CHARACTERS } from './data/characters.js';
-import { loadArt, POSE } from './ui/art.js';
+import { figureArtKey, loadArt, POSE } from './ui/art.js';
 import { drawFigure } from './ui/figure.js';
 import { drawEnemy } from './ui/enemy.js';
 import { renderStages } from './stage-board.js';
@@ -25,10 +25,11 @@ const poseNames = {
   hurt: 'Урон',
   win: 'Победа',
 };
-const characters = Object.values(CHARACTERS);
 const board = document.querySelector('#board');
 const template = document.querySelector('#character-card');
 const { npcPreviews, heroPreviews } = renderStages();
+const stageCharacters = new Set(heroPreviews.map(({ id }) => id));
+const characters = Object.values(CHARACTERS).filter(({ id }) => stageCharacters.has(id));
 const summary = document.querySelector('#summary');
 
 const cards = new Map(characters.map((character, row) => {
@@ -133,7 +134,7 @@ class PreviewScene extends Phaser.Scene {
   create() {
     for (const [row, character] of characters.entries()) {
       const card = cards.get(character.id);
-      const texture = ['anim_', 'hero_'].map(prefix => prefix + character.id).find(key => this.textures.exists(key));
+      const texture = figureArtKey(this, character.id);
       card.hasSprite = Boolean(texture);
       const count = texture ? this.textures.get(texture).frameTotal - 1 : 1;
       card.element.classList.toggle('has-poses', count > 1);
@@ -148,7 +149,7 @@ class PreviewScene extends Phaser.Scene {
     npcPreviews.forEach(({ npc, isEnemy }, index) => {
       const feet = (characters.length + index) * tile + 82;
       if (isEnemy) drawEnemy(this, tile / 2, feet, npc, { maxWidth: tile - 12 });
-      else drawFigure(this, tile / 2, feet, npc, { scale: 2.4 });
+      else drawFigure(this, tile / 2, feet, npc, { scale: 2.4 }).pose?.(npc.pose ?? POSE.idle);
     });
 
     this.game.events.once(Phaser.Core.Events.POST_RENDER, () => {

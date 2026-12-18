@@ -4,6 +4,7 @@ import { CAST, CHARACTERS } from '../data/characters.js';
 import { input } from '../core/input.js';
 import { beep } from '../core/sfx.js';
 import { reset } from '../core/save.js';
+import { drawBackdrop } from '../ui/art.js';
 import { drawFigure } from '../ui/figure.js';
 import { text, hint } from '../ui/text.js';
 import { W, H, C } from '../ui/theme.js';
@@ -14,6 +15,7 @@ export class FinaleScene extends LevelScene {
 
   create() {
     this.cameras.main.setBackgroundColor(0x05050a);
+    drawBackdrop(this, 'finale');
     this.ready = false;
     const old = text(this, W / 2, H / 2 - 20, '2026', { origin: 0.5, size: 32, color: C.red });
     this.tweens.add({ targets: old, x: old.x + 2, yoyo: true, repeat: 10, duration: 50 });
@@ -38,8 +40,9 @@ export class FinaleScene extends LevelScene {
       this.tweens.add({ targets: fig, x: 12 + i * step, duration: 1500 + i * 80, ease: 'Sine.out' });
     });
     const names = CAST.map((id) => CHARACTERS[id].name).join(' · ');
+    this.add.rectangle(W / 2, H / 2 + 42, W - 16, 62, 0x04091b, 0.76);
     text(this, W / 2, H / 2 + 20, 'Команда Attractor', { origin: 0.5, color: C.white });
-    text(this, W / 2, H / 2 + 36, names, { origin: [0.5, 0], wrap: W - 40, align: 'center', color: C.gray });
+    text(this, W / 2, H / 2 + 36, names, { origin: [0.5, 0], wrap: W - 40, align: 'center', color: C.white });
     this.time.delayedCall(2500, () => {
       const tbc = text(this, W - 12, 12, 'To be continued...', { origin: [1, 0], color: C.yellow }).setAlpha(0);
       this.tweens.add({ targets: tbc, alpha: 1, duration: 800 });

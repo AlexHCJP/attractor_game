@@ -2,10 +2,14 @@ import { LEVELS, RUNNER_HERO } from './data/levels.js';
 import { BATTLES } from './data/battles.js';
 import { ALLEY } from './data/alley.js';
 import { CAST, CHARACTERS, MAP_PARTY } from './data/characters.js';
+import { APPLICANTS, CLASSROOM_POSE, CLASSROOM_STUDENT, TEACHERS } from './data/npcs.js';
+import { MAP_ART } from './data/map-art.js';
 import { ITEMS } from './data/items.js';
 import { COURSES, FAKE_COURSES, NAMES, RULES_TEXT } from './data/passport.js';
 import { QUESTIONS } from './data/questions.js';
-import { enemyArtKey } from './ui/art.js';
+import { BACKDROPS, artUrl, enemyArtKey } from './ui/art.js';
+import runnerMotion from './art/runner_sultan.png?url';
+import runnerPigeon from './art/runner_pigeon.png?url';
 import sageHat from './art/prop_sage_hat.png?url';
 
 const screenshots = import.meta.glob('../stage-previews/*.png', {
@@ -19,9 +23,9 @@ const statueImages = import.meta.glob('./art/statue_*.png', {
 const inventory = ITEMS.map(({ name, count }) => `${name} ×${count}`);
 const battleParts = ['Шкалы здоровья', 'Меню действий', 'Эффекты атак', ...inventory];
 const sceneKits = {
-  map: { backdrop: 'Карта мира', heroes: MAP_PARTY, props: ['Точки этапов', 'Дороги', 'Река и мост', 'Замок', 'Дома', 'Иконки этапов'] },
+  map: { backdrop: 'Вымышленный Алматы', heroes: MAP_PARTY, props: ['Красная линия метро', 'Станции этапов', 'Кок-Тобе', 'Гостиница «Казахстан»', 'Горный барельеф'] },
   intro: { backdrop: 'Класс школы', heroes: CAST, props: ['Доска', 'Метки знакомства', 'Счётчик встреч'] },
-  runner: { backdrop: 'Улица Алматы', heroes: [RUNNER_HERO], props: ['Машины', 'Автобусы', 'Листовки', 'Дорога', 'Вход в школу', 'Счётчик пути'] },
+  runner: { backdrop: 'Улица Алматы', heroes: [RUNNER_HERO], props: ['Машины', 'Автобусы', 'Низко летящие голуби', 'Дорога', 'Вход в школу', 'Счётчик пути'] },
   student: { backdrop: 'Коридор школы' },
   elder: { backdrop: 'Пустая аудитория', props: ['Шляпа Старца в катсцене и в бою', 'Превращение Олега', 'Панель вопросов'], copy: [`Вопросы старца в коде: ${QUESTIONS.length} (черновик)`] },
   blackout: { backdrop: 'Офис без света', heroes: ['oleg', 'dasha', 'ivan', 'sultan'], props: ['Столы', 'Фонарь', 'Счётчик', 'Записки', 'Панель с комбинацией'] },
@@ -29,14 +33,14 @@ const sceneKits = {
   lunch: { backdrop: 'Офисная кухня', heroes: ['oleg', 'dinara', 'timur', 'rustam', 'anton', 'ivan', 'dasha', 'artem'], props: ['Стол', 'Бутерброды', 'Ритм-дорожка', 'Метки попадания'] },
   passport: {
     backdrop: 'Приёмная комиссия',
-    npcs: [{ name: 'Абитуриент', color: 0xd94a4a }],
+    npcs: APPLICANTS,
     props: ['Стойка', 'Стеклянная перегородка', 'Паспорт', 'Кнопки «Принять» и «Отклонить»'],
     copy: [`Имена абитуриентов: ${NAMES.join(', ')}`, `Курсы: ${COURSES.join(', ')}`, `Ложные курсы: ${FAKE_COURSES.join(', ')}`, ...RULES_TEXT],
   },
   smoking: { backdrop: 'Курилка за зданием', props: ['Эффекты дыма'] },
   support: {
     backdrop: 'Комната саппорта',
-    npcs: [{ name: 'Преподаватель', color: 0x444466 }, { name: 'Студент', color: 0x4fc3ff }],
+    npcs: [...TEACHERS, CLASSROOM_STUDENT, { ...CLASSROOM_STUDENT, pose: CLASSROOM_POSE.hand, name: 'Студент поднял руку' }],
     props: ['Четыре аудитории', 'Экраны', 'Парты', 'Поднятые руки', 'Проблемы с трансляцией', 'Таймер смены'],
   },
   alley: {
@@ -143,7 +147,18 @@ export function renderStages() {
     }
 
     const assets = node('div');
-    list(assets, 'Фон', kit.backdrop && [`${kit.backdrop} · bg_${kit.backgroundId ?? level.key} · отрисовка в сцене`]);
+    const background = BACKDROPS[`../art/backgrounds/${kit.backgroundId ?? level.key}.png`];
+    if (background) {
+      const figure = node('figure', null, 'stage-backdrop');
+      const image = node('img');
+      image.src = background;
+      image.alt = kit.backdrop;
+      image.loading = 'lazy';
+      figure.append(image, node('figcaption', kit.backdrop));
+      assets.append(node('h4', 'Фон'), figure);
+    } else {
+      list(assets, 'Фон', kit.backdrop && [kit.backdrop]);
+    }
     list(assets, 'Реквизит и интерфейс', battle ? [...battleParts, ...(kit.props ?? [])] : kit.props);
     if (level.key === 'elder') {
       const prop = node('figure', null, 'stage-prop');
@@ -152,6 +167,35 @@ export function renderStages() {
       image.alt = 'Остроконечная шляпа Старца';
       prop.append(image, node('figcaption', 'Шляпа Старца в катсцене и в бою'));
       assets.append(prop);
+    }
+    if (level.key === 'map') {
+      assets.append(node('h4', 'Объекты карты'));
+      const gallery = node('div', null, 'map-assets');
+      for (const [id, caption] of Object.entries(MAP_ART)) {
+        const src = artUrl(id);
+        if (!src) continue;
+        const figure = node('figure');
+        const tile = node('div', null, 'media game-look');
+        const image = node('img');
+        image.src = src;
+        image.alt = caption;
+        image.loading = 'lazy';
+        tile.append(image);
+        figure.append(tile, node('figcaption', caption));
+        gallery.append(figure);
+      }
+      assets.append(gallery);
+    }
+    if (level.key === 'runner') {
+      for (const [url, caption] of [[runnerMotion, 'Два шага бега и пригибание Султана'], [runnerPigeon, 'Взмах крыльев голубя']]) {
+        const figure = node('figure', null, 'stage-strip');
+        const image = node('img');
+        image.src = url;
+        image.alt = caption;
+        image.loading = 'lazy';
+        figure.append(image, node('figcaption', caption));
+        assets.append(figure);
+      }
     }
     list(assets, 'Тексты и данные', kit.copy);
     if (battle) {

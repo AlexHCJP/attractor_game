@@ -1,5 +1,7 @@
 import { test, expect } from 'vitest';
-import { step, MAP_DISTANCES, MAP_POINTS, roadPosition } from '../src/core/map.js';
+import { step, MAP_DISTANCES, MAP_POINTS, routePosition } from '../src/core/map.js';
+import { MAP_SCENERY } from '../src/data/map-art.js';
+import manifest from '../src/art/manifest.json';
 import { LEVELS } from '../src/data/levels.js';
 import { completeLevel } from '../src/core/flow.js';
 
@@ -14,13 +16,27 @@ test('walking stays within the open levels', () => {
   expect(step(2, -1, 3)).toBe(1);
 });
 
-test('the formation follows the road around a bend', () => {
+test('the formation follows the metro route around a bend', () => {
   const bend = MAP_DISTANCES[5];
-  expect(roadPosition(bend)).toEqual(MAP_POINTS[5]);
-  const [bridgeX, bridgeY] = roadPosition(bend - 26);
-  expect(bridgeX).toBeLessThan(432);
-  expect(bridgeY).toBeGreaterThan(134);
-  expect(roadPosition(bend + 26)).toEqual([406, 134]);
+  expect(routePosition(bend)).toEqual(MAP_POINTS[5]);
+  const [beforeX, beforeY] = routePosition(bend - 26);
+  expect(beforeX).toBeGreaterThan(365);
+  expect(beforeY).toBeGreaterThan(184);
+  expect(routePosition(bend + 26)).toEqual([339, 184]);
+});
+
+test('city scenery leaves a clear corridor around the metro line and stations', () => {
+  // The pulsing station and outlined metro line fit inside this margin.
+  const margin = 10;
+  const route = Array.from({ length: Math.ceil(MAP_DISTANCES.at(-1)) + 1 }, (_, distance) => routePosition(distance));
+  for (const [key, x, y, height, width] of MAP_SCENERY) {
+    const { frameWidth, frameHeight } = manifest[key];
+    const scale = Math.min(height / frameHeight, width / frameWidth);
+    const halfWidth = frameWidth * scale / 2 + margin;
+    const top = y - frameHeight * scale - margin;
+    const crosses = route.some(([rx, ry]) => Math.abs(rx - x) < halfWidth && ry > top && ry < y + margin);
+    expect(crosses, [key, x, y].join(' ')).toBe(false);
+  }
 });
 
 const fakeScene = () => { const calls = []; return { calls, scene: { start: (key, data) => calls.push([key, data]) } }; };

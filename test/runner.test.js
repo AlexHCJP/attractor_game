@@ -1,11 +1,38 @@
 import { test, expect } from 'vitest';
-import { nextObstacle, FINISH } from '../src/core/runner.js';
+import { FINISH, RUNNER_OBSTACLES, hitsObstacle, jumpHeight, nextObstacle, runnerClock, speedAt } from '../src/core/runner.js';
 
 const seq = (n = 400) => { let x = 7; return () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; };
 
-test('no flyers in the first 20% of the way', () => {
+test.each([20, 30, 60, 144])('a bus can be cleared at %i FPS across the full speed range', fps => {
+  const dt = 1 / fps;
+  for (const distance of [0, FINISH / 2, FINISH]) {
+    const speed = speedAt(distance);
+    // The bus front is 28–44 px ahead when the jump starts.
+    for (const lead of [28, 36, 44]) {
+      let x = lead;
+      for (let time = dt; x + RUNNER_OBSTACLES.bus.w >= -9; time += dt) {
+        x -= speed * dt;
+        expect(hitsObstacle('bus', x, 0, jumpHeight(time), 36)).toBe(false);
+      }
+    }
+  }
+});
+
+test('a bus still hits a standing runner and ducking clears the low-flying pigeon', () => {
+  expect(hitsObstacle('bus', -20, 0, 0, 36)).toBe(true);
+  expect(hitsObstacle('pigeon', -12, 0, 0, 45)).toBe(true);
+  expect(hitsObstacle('pigeon', -12, 0, 0, 33)).toBe(false);
+});
+
+test('the runner arrives just before the 13:00 shift', () => {
+  expect(runnerClock(0)).toBe('12:40');
+  expect(runnerClock(FINISH)).toBe('12:59');
+  expect(runnerClock(FINISH + 500)).toBe('12:59');
+});
+
+test('no randomly spawned pigeons in the first 20% of the way', () => {
   const rng = seq();
-  for (let d = 0; d < FINISH * 0.2; d += 20) expect(nextObstacle(d, rng).kind).not.toBe('flyer');
+  for (let d = 0; d < FINISH * 0.2; d += 20) expect(nextObstacle(d, rng).kind).not.toBe('pigeon');
 });
 
 test('gaps stay between 160 and 260 px', () => {
@@ -26,5 +53,5 @@ test('all three kinds appear later on', () => {
   const rng = seq();
   const kinds = new Set();
   for (let i = 0; i < 300; i++) kinds.add(nextObstacle(FINISH * 0.6, rng).kind);
-  expect([...kinds].sort()).toEqual(['bus', 'car', 'flyer']);
+  expect([...kinds].sort()).toEqual(['bus', 'car', 'pigeon']);
 });

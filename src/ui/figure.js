@@ -1,7 +1,7 @@
 import { CHARACTERS, initials } from '../data/characters.js';
 import { text } from './text.js';
 import { C } from './theme.js';
-import { bodyHeight } from './art.js';
+import { bodyHeight, enemyArtKey, figureArtKey } from './art.js';
 
 const SKIN = 0xf1c27d;
 const LEGS = 0x2a2a3a;
@@ -9,6 +9,10 @@ const darker = (c, k = 0.6) => {
   const r = ((c >> 16) & 255) * k, g = ((c >> 8) & 255) * k, b = (c & 255) * k;
   return (r << 16) | (g << 8) | b;
 };
+
+export function footShadow(scene, x, y, width = 21) {
+  return scene.add.ellipse(x, y, width, 5, 0x110c18).setAlpha(0.42);
+}
 
 const WOOD = 0x8a5a3a, STEEL = 0xb8b8c8, GOLD = 0xffd700;
 
@@ -41,7 +45,7 @@ function costume(look, color) {
  */
 export function drawFigure(scene, x, y, who, { label = false, scale = 1, flip = false } = {}) {
   const ch = typeof who === 'string' ? CHARACTERS[who] : who;
-  const art = ['anim_', 'hero_'].map((p) => p + ch.id).find((k) => scene.textures.exists(k));
+  const art = figureArtKey(scene, ch.id);
   if (art) return spriteFigure(scene, x, y, ch, art, { label, scale, flip });
   const r = (px, py, w, h, color) => scene.add.rectangle(px, py, w, h, color).setOrigin(0);
   const dress = costume(ch.look, ch.color);
@@ -84,10 +88,35 @@ function spriteFigure(scene, x, y, ch, key, { label, scale, flip }) {
   return box;
 }
 
-/** A 32×32 plate with initials, in place of a portrait. */
+// Bounds around each face in the standing frame (x, y, side).
+const HEADS = {
+  alexander: [31, 8, 36], anton: [29, 18, 37], artem: [32, 15, 38],
+  dasha: [25, 5, 41], davidlee: [23, 2, 36], dinara: [27, 11, 39],
+  irina: [22, 1, 42], ivan: [25, 14, 40], milana: [34, 9, 42],
+  nikita: [30, 8, 41], nurasyl: [33, 23, 37], nurbol: [34, 13, 37],
+  oleg: [30, 2, 39], ruslan: [12, 0, 41], rustam: [22, 4, 45],
+  sultan: [12, 0, 43], timur: [11, 1, 47], zhanna: [22, 6, 44],
+  student: [1, 0, 34], elder: [0, 0, 37],
+};
+
+/** A close-up of the standing sprite in the dialog's 32×32 portrait plate. */
 export function drawPortrait(scene, x, y, who) {
   const ch = typeof who === 'string' ? CHARACTERS[who] : who;
   const frame = scene.add.rectangle(0, 0, 32, 32, ch.color).setOrigin(0).setStrokeStyle(2, C.white);
+  const key = figureArtKey(scene, ch.id) ?? enemyArtKey(ch.id);
+  if (scene.textures.exists(key)) {
+    const texture = scene.textures.get(key);
+    const source = texture.get(0);
+    const crop = HEADS[ch.id];
+    if (crop && !texture.has('dialog-face')) {
+      const [sx, sy, side] = crop;
+      texture.add('dialog-face', source.sourceIndex, source.cutX + sx, source.cutY + sy,
+        Math.min(source.cutWidth - sx, side), Math.min(source.cutHeight - sy, side));
+    }
+    const face = scene.add.image(16, 16, key, crop ? 'dialog-face' : 0);
+    face.setScale(Math.min(28 / face.width, 28 / face.height));
+    return scene.add.container(x, y, [frame, face]);
+  }
   const ini = initials(ch.name);
   const label = text(scene, 16, 16, ini, { origin: 0.5, size: ini.length > 1 ? 8 : 16, color: 0x101018 });
   return scene.add.container(x, y, [frame, label]);

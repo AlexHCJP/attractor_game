@@ -5,7 +5,8 @@ import { input } from '../core/input.js';
 import { beep } from '../core/sfx.js';
 import { Dialog } from '../ui/dialog.js';
 import { text, hint } from '../ui/text.js';
-import { drawFigure } from '../ui/figure.js';
+import { drawBackdrop } from '../ui/art.js';
+import { drawFigure, footShadow } from '../ui/figure.js';
 import { W, H, C } from '../ui/theme.js';
 
 const LIMIT = 120;
@@ -27,9 +28,13 @@ export class BlackoutScene extends LevelScene {
 
     // The room, drawn lit; darkness goes over it.
     this.cameras.main.setBackgroundColor(0x2b2f3a);
-    this.add.rectangle(0, 200, W, 70, 0x3b3340).setOrigin(0);
+    if (!drawBackdrop(this, 'blackout')) this.add.rectangle(0, 200, W, 70, 0x3b3340).setOrigin(0);
     [[120, 160], [220, 160], [320, 160]].forEach(([x, y]) => this.add.rectangle(x, y, 70, 8, 0x8a6a4a).setOrigin(0));
-    ['oleg', 'dasha', 'ivan', 'sultan'].forEach((id, i) => drawFigure(this, 150 + i * 70, 200, id));
+    ['oleg', 'dasha', 'ivan', 'sultan'].forEach((id, i) => {
+      const x = 150 + i * 70;
+      footShadow(this, x, 201, 14);
+      drawFigure(this, x, 200, id);
+    });
     this.add.rectangle(METER.x, METER.y, METER.w, METER.h, 0x777788).setOrigin(0).setStrokeStyle(2, 0xcccccc);
     this.add.rectangle(METER.x + 8, METER.y + 18, METER.w - 16, 16, 0x111111).setOrigin(0);
     text(this, METER.x + METER.w / 2, METER.y + 6, 'ЩИТОК', { origin: [0.5, 0], color: 0x111111 });

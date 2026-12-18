@@ -177,10 +177,112 @@
   "frameWidth": 56,
   "frames": 1
  },
+ "map_apartments": {
+  "body": 75,
+  "frameHeight": 77,
+  "frameWidth": 120,
+  "frames": 1
+ },
+ "map_civic": {
+  "body": 75,
+  "frameHeight": 77,
+  "frameWidth": 164,
+  "frames": 1
+ },
+ "map_hotel": {
+  "body": 112,
+  "frameHeight": 114,
+  "frameWidth": 96,
+  "frames": 1
+ },
+ "map_koktobe": {
+  "body": 112,
+  "frameHeight": 115,
+  "frameWidth": 64,
+  "frames": 1
+ },
+ "map_monument": {
+  "body": 112,
+  "frameHeight": 114,
+  "frameWidth": 266,
+  "frames": 1
+ },
+ "map_park": {
+  "body": 75,
+  "frameHeight": 77,
+  "frameWidth": 114,
+  "frames": 1
+ },
+ "map_pavilion": {
+  "body": 75,
+  "frameHeight": 77,
+  "frameWidth": 160,
+  "frames": 1
+ },
+ "npc_applicant_blue": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 34,
+  "frames": 1
+ },
+ "npc_applicant_green": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 42,
+  "frames": 1
+ },
+ "npc_applicant_red": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 36,
+  "frames": 1
+ },
+ "npc_applicant_tan": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 32,
+  "frames": 1
+ },
+ "npc_applicant_violet": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 38,
+  "frames": 1
+ },
+ "npc_classroom_student": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 46,
+  "frames": 2
+ },
+ "npc_teacher_navy": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 36,
+  "frames": 1
+ },
+ "npc_teacher_teal": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 32,
+  "frames": 1
+ },
  "prop_sage_hat": {
   "frameHeight": 36,
   "frameWidth": 46,
   "frames": 1
+ },
+ "runner_pigeon": {
+  "body": 44,
+  "frameHeight": 46,
+  "frameWidth": 60,
+  "frames": 2
+ },
+ "runner_sultan": {
+  "body": 80,
+  "frameHeight": 82,
+  "frameWidth": 60,
+  "frames": 3
  },
  "statue_dzhanibek": {
   "body": 90,
