@@ -177,28 +177,46 @@
   "frameWidth": 56,
   "frames": 1
  },
- "map_bridge": {
-  "body": 72,
-  "frameHeight": 74,
-  "frameWidth": 38,
+ "map_apartments": {
+  "body": 75,
+  "frameHeight": 77,
+  "frameWidth": 120,
   "frames": 1
  },
- "map_castle": {
-  "body": 72,
-  "frameHeight": 74,
-  "frameWidth": 66,
+ "map_civic": {
+  "body": 75,
+  "frameHeight": 77,
+  "frameWidth": 164,
   "frames": 1
  },
- "map_cow": {
-  "body": 72,
-  "frameHeight": 74,
-  "frameWidth": 116,
+ "map_hotel": {
+  "body": 112,
+  "frameHeight": 114,
+  "frameWidth": 96,
   "frames": 1
  },
- "map_house": {
-  "body": 72,
-  "frameHeight": 74,
+ "map_koktobe": {
+  "body": 112,
+  "frameHeight": 115,
   "frameWidth": 64,
+  "frames": 1
+ },
+ "map_monument": {
+  "body": 112,
+  "frameHeight": 114,
+  "frameWidth": 266,
+  "frames": 1
+ },
+ "map_park": {
+  "body": 75,
+  "frameHeight": 77,
+  "frameWidth": 114,
+  "frames": 1
+ },
+ "map_pavilion": {
+  "body": 75,
+  "frameHeight": 77,
+  "frameWidth": 160,
   "frames": 1
  },
  "npc_applicant_blue": {

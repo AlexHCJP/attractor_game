@@ -6,10 +6,12 @@ const urls = import.meta.glob('../art/*.png', { eager: true, query: '?url', impo
 /** Queue every known image as a spritesheet; call from a scene's preload(). */
 export function loadArt(scene) {
   for (const [name, m] of Object.entries(manifest)) {
-    const url = urls[`../art/${name}.png`];
+    const url = artUrl(name);
     if (url) scene.load.spritesheet(name, url, { frameWidth: m.frameWidth, frameHeight: m.frameHeight });
   }
 }
+
+export const artUrl = (id) => urls[`../art/${id}.png`];
 
 export const BACKDROPS = import.meta.glob('../art/backgrounds/*.png', {
   eager: true, query: '?url', import: 'default',

@@ -105,7 +105,7 @@ export class RunnerScene extends LevelScene {
     } else {
       const pigeon = this.add.sprite(w / 2, h, 'runner_pigeon', 0)
         .setOrigin(0.5, 1).setDisplaySize(w, h).play(PIGEON_FLAP);
-      parts = [pigeon, text(this, w / 2, -8, input.label('down'), { origin: 0.5, color: C.yellow })];
+      parts = [pigeon];
     }
     const box = this.add.container(W + 10, GROUND - h - lift, parts);
     this.obstacles.push({ box, kind });

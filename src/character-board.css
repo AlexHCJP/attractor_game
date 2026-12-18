@@ -125,6 +125,8 @@ figcaption { margin-top: 6px; }
 .stage-team a { width: 76px; color: #e8ce9c; font-size: .875rem; text-align: center; text-underline-offset: 3px; }
 .stage-team .media { margin-bottom: 4px; }
 .stage-team .media canvas { width: 100%; }
+.map-assets { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 8px; }
+.map-assets img { width: 90%; height: 90%; object-fit: contain; image-rendering: pixelated; }
 .stage-strip { max-width: 260px; margin-top: 8px; }
 .stage-strip img { display: block; max-width: 100%; image-rendering: pixelated; }
 .stage-prop { width: 104px; }
