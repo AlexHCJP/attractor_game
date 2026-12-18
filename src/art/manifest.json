@@ -77,6 +77,12 @@
   "frameWidth": 100,
   "frames": 5
  },
+ "anim_ruslan": {
+  "body": 80,
+  "frameHeight": 82,
+  "frameWidth": 74,
+  "frames": 5
+ },
  "anim_rustam": {
   "body": 80,
   "frameHeight": 82,
