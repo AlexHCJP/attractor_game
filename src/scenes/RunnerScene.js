@@ -4,6 +4,7 @@ import { FINISH, speedAt, nextObstacle } from '../core/runner.js';
 import { RUNNER_HERO } from '../data/levels.js';
 import { input } from '../core/input.js';
 import { beep } from '../core/sfx.js';
+import { scrollBackdrop } from '../ui/art.js';
 import { drawFigure } from '../ui/figure.js';
 import { Dialog } from '../ui/dialog.js';
 import { text, hint } from '../ui/text.js';
@@ -20,10 +21,15 @@ export class RunnerScene extends LevelScene {
 
   async create() {
     this.cameras.main.setBackgroundColor(0x8ec9ff);
-    this.add.rectangle(0, 0, W, 90, 0x6fb6ff).setOrigin(0);
-    this.far = this.mountains(0x7a8fb8, 0xffffff, 150, 70, 0.15);
-    this.near = this.mountains(0x4c6a8a, 0xe8f0ff, 175, 55, 0.3);
-    this.city = this.buildings();
+    this.skyline = scrollBackdrop(this, 'runner', W, H);
+    if (!this.skyline) {
+      this.add.rectangle(0, 0, W, 90, 0x6fb6ff).setOrigin(0);
+    }
+    this.layers = this.skyline ? [] : [
+      this.mountains(0x7a8fb8, 0xffffff, 150, 70, 0.15),
+      this.mountains(0x4c6a8a, 0xe8f0ff, 175, 55, 0.3),
+      this.buildings(),
+    ];
     this.add.rectangle(0, GROUND, W, H - GROUND, 0x3a3a44).setOrigin(0);
     this.add.rectangle(0, GROUND, W, 3, 0x9a9aa8).setOrigin(0);
     this.dashes = Array.from({ length: 9 }, (_, i) => this.add.rectangle(i * 60, GROUND + 20, 30, 3, 0xffffff).setOrigin(0));
@@ -102,7 +108,8 @@ export class RunnerScene extends LevelScene {
     this.distance += speed * dt;
 
     // Parallax and road.
-    for (const layer of [this.far, this.near, this.city]) {
+    if (this.skyline) this.skyline.tilePositionX += speed * 0.3 * dt;
+    for (const layer of this.layers) {
       layer.g.x -= speed * layer.speed * dt;
       if (layer.g.x <= -W) layer.g.x += W;
     }

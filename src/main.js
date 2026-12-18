@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import '@fontsource/press-start-2p/400.css';
 import { input } from './core/input.js';
 import { tapCounter, isAdmin, setAdmin } from './core/admin.js';
-import { loadArt } from './ui/art.js';
+import { loadArt, loadBackdrops } from './ui/art.js';
 import { LEVELS } from './data/levels.js';
 import { startLevel } from './core/flow.js';
 import { useTemporaryProgress } from './core/save.js';
@@ -45,7 +45,7 @@ if (testRun) {
 
 class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
-  preload() { loadArt(this); }
+  preload() { loadArt(this); loadBackdrops(this); }
   create() {
     this.scene.launch('Watch');
     if (requestedStage === 'map') this.scene.start('Map', { at: 0 });

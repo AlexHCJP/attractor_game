@@ -177,6 +177,78 @@
   "frameWidth": 56,
   "frames": 1
  },
+ "map_bridge": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 38,
+  "frames": 1
+ },
+ "map_castle": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 66,
+  "frames": 1
+ },
+ "map_cow": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 116,
+  "frames": 1
+ },
+ "map_house": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 64,
+  "frames": 1
+ },
+ "npc_applicant_blue": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 34,
+  "frames": 1
+ },
+ "npc_applicant_green": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 42,
+  "frames": 1
+ },
+ "npc_applicant_red": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 36,
+  "frames": 1
+ },
+ "npc_applicant_tan": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 32,
+  "frames": 1
+ },
+ "npc_applicant_violet": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 38,
+  "frames": 1
+ },
+ "npc_classroom_student": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 46,
+  "frames": 2
+ },
+ "npc_teacher_navy": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 36,
+  "frames": 1
+ },
+ "npc_teacher_teal": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 32,
+  "frames": 1
+ },
  "prop_sage_hat": {
   "frameHeight": 36,
   "frameWidth": 46,

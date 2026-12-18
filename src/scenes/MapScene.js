@@ -7,6 +7,7 @@ import { LEVELS } from '../data/levels.js';
 import { MAP_PARTY } from '../data/characters.js';
 import { input } from '../core/input.js';
 import { beep } from '../core/sfx.js';
+import { drawBackdrop } from '../ui/art.js';
 import { drawFigure } from '../ui/figure.js';
 import { text, hint } from '../ui/text.js';
 import { W, H, C } from '../ui/theme.js';
@@ -26,11 +27,12 @@ export class MapScene extends Phaser.Scene {
     this.reach = this.admin ? LEVELS.length - 1 : this.unlocked;
     this.at = Math.min(this.startAt ?? this.unlocked, this.reach);
     this.cameras.main.setBackgroundColor(0x5fae4a);
-    this.mountains();
+    if (!drawBackdrop(this, 'map')) this.mountains();
     this.river();
+    this.road();
+    this.bridge();
     this.village();
     this.castle();
-    this.road();
     this.cows();
 
     this.dots = MAP_POINTS.map(([x, y], i) => {
@@ -47,7 +49,7 @@ export class MapScene extends Phaser.Scene {
     }));
     this.placeParty();
 
-    this.add.rectangle(0, 0, W, 18, 0x000000, 0.55).setOrigin(0).setDepth(20);
+    this.add.rectangle(0, 0, W, 18, 0x000000, 0.78).setOrigin(0).setDepth(20);
     this.title = text(this, 8, 5, '', { depth: 21 });
     hint(this, W - 8, 5, [['right', 'идти'], ['confirm', 'играть']], { origin: [1, 0], depth: 21 });
     this.moving = false;
@@ -136,12 +138,22 @@ export class MapScene extends Phaser.Scene {
     let off = 0;
     this.time.addEvent({ delay: 80, loop: true, callback: () => draw((off += 2)) });
     draw(0);
-    // Bridge where the road crosses.
-    this.add.rectangle(402, RIVER_Y - 11, 28, 22, 0x8a5a3a).setOrigin(0).setStrokeStyle(1, 0x4a2a1a);
+  }
+
+  bridge() {
+    if (this.textures.exists('map_bridge')) {
+      this.add.image(416, RIVER_Y, 'map_bridge', 0).setDisplaySize(20, 36).setRotation(0.32);
+    } else {
+      this.add.rectangle(416, RIVER_Y, 24, 26, 0x8a5a3a).setRotation(0.32).setStrokeStyle(1, 0x4a2a1a);
+    }
   }
 
   village() {
     [[14, 250], [62, 252], [104, 250], [150, 252]].forEach(([x, y], i) => {
+      if (this.textures.exists('map_house')) {
+        this.add.image(x + 12, y + 16, 'map_house', 0).setOrigin(0.5, 1).setDisplaySize(26, 30).setFlipX(i % 2 === 1);
+        return;
+      }
       const c = [0xd9b38c, 0xe8d2a0, 0xc9a07a, 0xe0c090][i];
       this.add.rectangle(x, y, 24, 16, c).setOrigin(0);
       this.add.triangle(x + 12, y - 1, 0, 0, 30, 0, 15, -12, 0xa0402a).setOrigin(0.5, 1);
@@ -152,6 +164,11 @@ export class MapScene extends Phaser.Scene {
 
   castle() {
     const x = 380, y = 22;
+    if (this.textures.exists('map_castle')) {
+      this.add.image(x + 42, 73, 'map_castle', 0).setOrigin(0.5, 1).setDisplaySize(47, 55);
+      text(this, x + 42, y + 55, '2027', { origin: [0.5, 0], color: 0x101018 });
+      return;
+    }
     const r = (px, py, w, h, c) => this.add.rectangle(x + px, y + px * 0 + py, w, h, c).setOrigin(0);
     r(6, 14, 56, 34, 0x9a9aaa); r(0, 4, 14, 44, 0x8a8a9a); r(54, 4, 14, 44, 0x8a8a9a);
     for (const tx of [0, 54]) for (let k = 0; k < 3; k++) r(tx + k * 5, 0, 3, 5, 0x8a8a9a);
@@ -162,23 +179,29 @@ export class MapScene extends Phaser.Scene {
   }
 
   road() {
-    const g = this.add.graphics().lineStyle(8, 0xd8c08a);
-    g.beginPath();
-    MAP_POINTS.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-    g.strokePath();
+    const g = this.add.graphics();
+    for (const [width, color] of [[11, 0x8f774e], [8, 0xd8bc82]]) {
+      g.lineStyle(width, color);
+      g.beginPath();
+      MAP_POINTS.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+      g.strokePath();
+    }
   }
 
   cows() {
     for (let i = 0; i < 4; i++) {
       const x = 60 + i * 90, y = 196 + (i % 2) * 10;
-      const cow = this.add.container(x, y, [
+      const parts = this.textures.exists('map_cow') ? [
+        this.add.image(0, 0, 'map_cow', 0).setDisplaySize(18, 13),
+      ] : [
         this.add.rectangle(0, 0, 14, 8, 0xffffff).setOrigin(0),
         this.add.rectangle(3, 1, 4, 3, 0x1a1a1a).setOrigin(0),
         this.add.rectangle(9, 4, 3, 3, 0x1a1a1a).setOrigin(0),
         this.add.rectangle(13, -2, 5, 5, 0xffffff).setOrigin(0),
         this.add.rectangle(1, 8, 2, 3, 0x1a1a1a).setOrigin(0),
         this.add.rectangle(11, 8, 2, 3, 0x1a1a1a).setOrigin(0),
-      ]);
+      ];
+      const cow = this.add.container(x, y, parts);
       const roam = () => {
         const tx = Phaser.Math.Clamp(cow.x + Phaser.Math.Between(-60, 60), 10, W - 30);
         cow.setScale(tx < cow.x ? -1 : 1, 1);

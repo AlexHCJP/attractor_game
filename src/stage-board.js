@@ -2,10 +2,11 @@ import { LEVELS, RUNNER_HERO } from './data/levels.js';
 import { BATTLES } from './data/battles.js';
 import { ALLEY } from './data/alley.js';
 import { CAST, CHARACTERS, MAP_PARTY } from './data/characters.js';
+import { APPLICANTS, CLASSROOM_POSE, CLASSROOM_STUDENT, TEACHERS } from './data/npcs.js';
 import { ITEMS } from './data/items.js';
 import { COURSES, FAKE_COURSES, NAMES, RULES_TEXT } from './data/passport.js';
 import { QUESTIONS } from './data/questions.js';
-import { enemyArtKey } from './ui/art.js';
+import { BACKDROPS, enemyArtKey } from './ui/art.js';
 import sageHat from './art/prop_sage_hat.png?url';
 
 const screenshots = import.meta.glob('../stage-previews/*.png', {
@@ -19,7 +20,7 @@ const statueImages = import.meta.glob('./art/statue_*.png', {
 const inventory = ITEMS.map(({ name, count }) => `${name} ×${count}`);
 const battleParts = ['Шкалы здоровья', 'Меню действий', 'Эффекты атак', ...inventory];
 const sceneKits = {
-  map: { backdrop: 'Карта мира', heroes: MAP_PARTY, props: ['Точки этапов', 'Дороги', 'Река и мост', 'Замок', 'Дома', 'Иконки этапов'] },
+  map: { backdrop: 'Карта мира', heroes: MAP_PARTY, props: ['Точки этапов', 'Дороги', 'Река и мост', 'Замок', 'Дома', 'Коровы'] },
   intro: { backdrop: 'Класс школы', heroes: CAST, props: ['Доска', 'Метки знакомства', 'Счётчик встреч'] },
   runner: { backdrop: 'Улица Алматы', heroes: [RUNNER_HERO], props: ['Машины', 'Автобусы', 'Листовки', 'Дорога', 'Вход в школу', 'Счётчик пути'] },
   student: { backdrop: 'Коридор школы' },
@@ -29,14 +30,14 @@ const sceneKits = {
   lunch: { backdrop: 'Офисная кухня', heroes: ['oleg', 'dinara', 'timur', 'rustam', 'anton', 'ivan', 'dasha', 'artem'], props: ['Стол', 'Бутерброды', 'Ритм-дорожка', 'Метки попадания'] },
   passport: {
     backdrop: 'Приёмная комиссия',
-    npcs: [{ name: 'Абитуриент', color: 0xd94a4a }],
+    npcs: APPLICANTS,
     props: ['Стойка', 'Стеклянная перегородка', 'Паспорт', 'Кнопки «Принять» и «Отклонить»'],
     copy: [`Имена абитуриентов: ${NAMES.join(', ')}`, `Курсы: ${COURSES.join(', ')}`, `Ложные курсы: ${FAKE_COURSES.join(', ')}`, ...RULES_TEXT],
   },
   smoking: { backdrop: 'Курилка за зданием', props: ['Эффекты дыма'] },
   support: {
     backdrop: 'Комната саппорта',
-    npcs: [{ name: 'Преподаватель', color: 0x444466 }, { name: 'Студент', color: 0x4fc3ff }],
+    npcs: [...TEACHERS, CLASSROOM_STUDENT, { ...CLASSROOM_STUDENT, pose: CLASSROOM_POSE.hand, name: 'Студент поднял руку' }],
     props: ['Четыре аудитории', 'Экраны', 'Парты', 'Поднятые руки', 'Проблемы с трансляцией', 'Таймер смены'],
   },
   alley: {
@@ -143,7 +144,18 @@ export function renderStages() {
     }
 
     const assets = node('div');
-    list(assets, 'Фон', kit.backdrop && [`${kit.backdrop} · bg_${kit.backgroundId ?? level.key} · отрисовка в сцене`]);
+    const background = BACKDROPS[`../art/backgrounds/${kit.backgroundId ?? level.key}.png`];
+    if (background) {
+      const figure = node('figure', null, 'stage-backdrop');
+      const image = node('img');
+      image.src = background;
+      image.alt = kit.backdrop;
+      image.loading = 'lazy';
+      figure.append(image, node('figcaption', kit.backdrop));
+      assets.append(node('h4', 'Фон'), figure);
+    } else {
+      list(assets, 'Фон', kit.backdrop && [kit.backdrop]);
+    }
     list(assets, 'Реквизит и интерфейс', battle ? [...battleParts, ...(kit.props ?? [])] : kit.props);
     if (level.key === 'elder') {
       const prop = node('figure', null, 'stage-prop');

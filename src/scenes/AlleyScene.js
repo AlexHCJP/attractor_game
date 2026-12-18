@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { LevelScene } from './LevelScene.js';
 import { ALLEY } from '../data/alley.js';
 import { input } from '../core/input.js';
+import { scrollBackdrop } from '../ui/art.js';
 import { drawFigure } from '../ui/figure.js';
 import { Dialog } from '../ui/dialog.js';
 import { text, hint } from '../ui/text.js';
@@ -20,7 +21,9 @@ export class AlleyScene extends LevelScene {
     const length = FIRST_STATUE_X + (ALLEY.length - 1) * STATUE_STEP + 204;
     this.cameras.main.setBackgroundColor(0x1c1430);
     this.cameras.main.setBounds(0, 0, length, H);
-    this.add.rectangle(0, GROUND, length, H - GROUND, 0x2e2438).setOrigin(0);
+    if (!scrollBackdrop(this, 'alley', length, H)) {
+      this.add.rectangle(0, GROUND, length, H - GROUND, 0x2e2438).setOrigin(0);
+    }
     this.add.rectangle(0, GROUND, length, 3, 0x5a4a6a).setOrigin(0);
     for (let x = 60; x < length; x += 120) {   // lamps
       this.add.rectangle(x, GROUND - 70, 3, 70, 0x555566).setOrigin(0.5, 0);

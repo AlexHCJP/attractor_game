@@ -14,7 +14,7 @@ import { Menu } from '../ui/menu.js';
 import { text, hint } from '../ui/text.js';
 import { LEVELS } from '../data/levels.js';
 import { W, H, C } from '../ui/theme.js';
-import { POSE } from '../ui/art.js';
+import { drawBackdrop, POSE } from '../ui/art.js';
 
 const PANEL_Y = 196;
 const FEET = 176;
@@ -36,6 +36,8 @@ export class BattleScene extends LevelScene {
     this.run = run;
     this.events.once('shutdown', () => { run.over = true; });
     this.cameras.main.setBackgroundColor(this.def.bg);
+    const backdrop = LEVELS[this.levelIndex].key;
+    drawBackdrop(this, backdrop === 'twoStudents' ? 'twins' : backdrop);
     this.add.rectangle(0, 120, W, PANEL_Y - 120, 0x000000, 0.25).setOrigin(0);
     text(this, 8, 6, LEVELS[this.levelIndex].title, { color: C.accent });
 

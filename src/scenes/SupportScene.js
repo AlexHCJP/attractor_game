@@ -2,6 +2,8 @@ import { LevelScene } from './LevelScene.js';
 import { createShift, tick, solve, result, LOSE_AT } from '../core/support.js';
 import { input } from '../core/input.js';
 import { beep } from '../core/sfx.js';
+import { drawBackdrop } from '../ui/art.js';
+import { CLASSROOM_POSE, CLASSROOM_STUDENT, TEACHERS } from '../data/npcs.js';
 import { drawFigure } from '../ui/figure.js';
 import { Dialog } from '../ui/dialog.js';
 import { text, hint } from '../ui/text.js';
@@ -10,7 +12,6 @@ import { W, H, C } from '../ui/theme.js';
 const ROOM_W = 232;
 const ROOM_H = 106;
 const TOP = 26;
-const STUDENT_COLORS = [0xd94a4a, 0x4fc3ff, 0xffb23f, 0x7ad46a, 0xb06cff, 0xff7ab8];
 
 const roomXY = (r) => [8 + (r % 2) * (ROOM_W + 8), TOP + Math.floor(r / 2) * (ROOM_H + 8)];
 
@@ -20,10 +21,11 @@ export class SupportScene extends LevelScene {
 
   async create() {
     this.cameras.main.setBackgroundColor(0x11131a);
+    const backdrop = drawBackdrop(this, 'support');
     text(this, 8, 8, 'Саппорт', { color: C.accent });
     this.hud = text(this, W - 8, 8, '', { origin: [1, 0] });
     hint(this, 8, H - 14, [['up', 'выбрать аудиторию'], ['confirm', 'помочь']]);
-    this.rooms = [0, 1, 2, 3].map((r) => this.drawRoom(r));
+    this.rooms = [0, 1, 2, 3].map((r) => this.drawRoom(r, backdrop ? 0.80 : 1));
     this.cursor = this.add.rectangle(0, 0, ROOM_W, ROOM_H).setOrigin(0).setStrokeStyle(3, C.accent).setDepth(20);
     this.room = 0;
     this.views = new Map();
@@ -36,18 +38,19 @@ export class SupportScene extends LevelScene {
     this.running = true;
   }
 
-  drawRoom(r) {
+  drawRoom(r, opacity) {
     const [x, y] = roomXY(r);
-    this.add.rectangle(x, y, ROOM_W, ROOM_H, 0x232838).setOrigin(0).setStrokeStyle(1, C.line);
+    this.add.rectangle(x, y, ROOM_W, ROOM_H, 0x232838, opacity).setOrigin(0).setStrokeStyle(1, C.line);
     text(this, x + 4, y + 4, `Ауд. ${r + 1}`, { color: C.gray });
     const screen = this.add.rectangle(x + 14, y + 22, 50, 30, 0x2f6fb0).setOrigin(0);
     const live = text(this, x + 39, y + 37, 'LIVE', { origin: 0.5, color: 0xffffff });
-    drawFigure(this, x + 39, y + 96, { name: '', color: 0x444466 });
-    const students = STUDENT_COLORS.map((color, i) => {
+    drawFigure(this, x + 39, y + 96, TEACHERS[r % TEACHERS.length]);
+    const students = Array.from({ length: 6 }, (_, i) => {
       const sx = x + 92 + (i % 3) * 46;
       const sy = y + 56 + Math.floor(i / 3) * 44;
       this.add.rectangle(sx - 12, sy - 2, 24, 6, 0x8a6a4a).setOrigin(0);
-      return { x: sx, y: sy, fig: drawFigure(this, sx, sy, { name: '', color }) };
+      const fig = drawFigure(this, sx, sy, CLASSROOM_STUDENT, { scale: 0.88 });
+      return { x: sx, y: sy, fig, raised: 0 };
     });
     return { x, y, screen, live, students };
   }
@@ -84,6 +87,7 @@ export class SupportScene extends LevelScene {
       } else if (!v.gone) {
         v.gone = true;
         v.ring.destroy(); v.mark.destroy();
+        if (v.student && --v.student.raised === 0) v.student.fig.pose?.(CLASSROOM_POSE.idle);
         const otherStream = s.problems.some((q) => q !== p && q.room === p.room && q.kind === 'stream' && !q.solved && !q.burned);
         if (p.kind === 'stream' && !otherStream) { v.room.screen.setFillStyle(0x2f6fb0); v.room.live.setText('LIVE'); }
         if (p.burned) {
@@ -102,19 +106,21 @@ export class SupportScene extends LevelScene {
 
   spawnView(p) {
     const room = this.rooms[p.room];
-    let x, y, mark;
+    let x, y, mark, student;
     if (p.kind === 'stream') {
       x = room.x + 39; y = room.y + 37;
       room.screen.setFillStyle(0x000000);
       room.live.setText('');
       mark = text(this, x, y, 'НЕТ\nСИГНАЛА', { origin: 0.5, color: C.red, align: 'center', depth: 14 });
     } else {
-      const st = room.students[p.id % room.students.length];
-      x = st.x; y = st.y - 46;
+      student = room.students[p.id % room.students.length];
+      student.raised++;
+      student.fig.pose?.(CLASSROOM_POSE.hand);
+      x = student.x; y = student.y - 46;
       mark = text(this, x, y + 14, '!', { origin: 0.5, size: 16, color: C.yellow, depth: 14 });
     }
     beep(p.kind === 'stream' ? 300 : 600, 0.06);
-    const v = { x, y, mark, ring: this.add.graphics().setDepth(14), room, gone: false };
+    const v = { x, y, mark, ring: this.add.graphics().setDepth(14), room, student, gone: false };
     this.views.set(p.id, v);
     return v;
   }

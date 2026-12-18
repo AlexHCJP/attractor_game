@@ -1,5 +1,6 @@
 import { LevelScene } from './LevelScene.js';
 import { CHARACTERS, CAST } from '../data/characters.js';
+import { drawBackdrop } from '../ui/art.js';
 import { drawFigure } from '../ui/figure.js';
 import { Dialog } from '../ui/dialog.js';
 import { text, hint } from '../ui/text.js';
@@ -14,7 +15,7 @@ export class IntroScene extends LevelScene {
 
   async create() {
     this.cameras.main.setBackgroundColor(0x1d1d33);
-    this.add.rectangle(0, 150, W, H - 150, 0x2b2238).setOrigin(0);           // floor
+    if (!drawBackdrop(this, 'intro')) this.add.rectangle(0, 150, W, H - 150, 0x2b2238).setOrigin(0);           // floor
     this.add.rectangle(150, 18, 180, 44, 0xe8e8f0).setOrigin(0).setStrokeStyle(3, 0x777799); // whiteboard
     text(this, 240, 32, 'ATTRACTOR', { origin: 0.5, color: 0x101018 });
     text(this, 240, 46, 'кабинет 2026', { origin: 0.5, color: 0x55557a });

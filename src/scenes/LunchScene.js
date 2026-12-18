@@ -2,6 +2,7 @@ import { LevelScene } from './LevelScene.js';
 import { score } from '../core/lunch.js';
 import { input } from '../core/input.js';
 import { beep } from '../core/sfx.js';
+import { drawBackdrop } from '../ui/art.js';
 import { drawFigure } from '../ui/figure.js';
 import { Dialog } from '../ui/dialog.js';
 import { text, hint } from '../ui/text.js';
@@ -22,7 +23,7 @@ export class LunchScene extends LevelScene {
 
   async create() {
     this.cameras.main.setBackgroundColor(0x2a2233);
-    this.add.rectangle(0, 170, W, 100, 0x4a3426).setOrigin(0);
+    if (!drawBackdrop(this, 'lunch')) this.add.rectangle(0, 170, W, 100, 0x4a3426).setOrigin(0);
     this.add.rectangle(20, 150, W - 40, 14, 0x8a6a4a).setOrigin(0);
     this.eaters = EATERS.map((id, i) => {
       const x = 46 + i * 56;
