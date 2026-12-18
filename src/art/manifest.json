@@ -1,4 +1,10 @@
 {
+ "alley_dinara_kick": {
+  "body": 80,
+  "frameHeight": 82,
+  "frameWidth": 80,
+  "frames": 1
+ },
  "anim_alexander": {
   "body": 80,
   "frameHeight": 93,
@@ -267,9 +273,27 @@
   "frameWidth": 32,
   "frames": 1
  },
+ "prop_lunch_burger": {
+  "body": 44,
+  "frameHeight": 46,
+  "frameWidth": 50,
+  "frames": 3
+ },
  "prop_sage_hat": {
   "frameHeight": 36,
   "frameWidth": 46,
+  "frames": 1
+ },
+ "runner_bus": {
+  "body": 44,
+  "frameHeight": 46,
+  "frameWidth": 146,
+  "frames": 1
+ },
+ "runner_car": {
+  "body": 44,
+  "frameHeight": 46,
+  "frameWidth": 116,
   "frames": 1
  },
  "runner_pigeon": {
@@ -283,6 +307,12 @@
   "frameHeight": 82,
   "frameWidth": 60,
   "frames": 3
+ },
+ "statue_agabi": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 38,
+  "frames": 1
  },
  "statue_dzhanibek": {
   "body": 90,
@@ -330,6 +360,12 @@
   "body": 90,
   "frameHeight": 92,
   "frameWidth": 40,
+  "frames": 1
+ },
+ "statue_vadim": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 38,
   "frames": 1
  },
  "statue_vika": {

@@ -17,8 +17,8 @@ const JUMP_DURATION = 2 * TAKEOFF / GRAVITY;
 const PLAYER_HALF_WIDTH = 9;
 
 export const RUNNER_OBSTACLES = {
-  car: { w: 34, h: 16, lift: 0 },
-  bus: { w: 58, h: 30, lift: 0 },
+  car: { w: 40, h: 16, lift: 0 },
+  bus: { w: 66, h: 21, lift: 0 },
   pigeon: { w: 34, h: 22, lift: 35 },
 };
 

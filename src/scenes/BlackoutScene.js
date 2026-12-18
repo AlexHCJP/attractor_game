@@ -11,8 +11,15 @@ import { W, H, C } from '../ui/theme.js';
 
 const LIMIT = 120;
 const R = 44;
-const METER = { x: 30, y: 96, w: 64, h: 78 };
-const NOTE_SPOTS = [[170, 60], [380, 54], [260, 190], [420, 170], [150, 150], [330, 110]];
+// The panel follows the cabinet painted on the left wall of the office.
+const METER = { x: 14, y: 73, w: 32, h: 42 };
+const NOTE_SPOTS = [[66, 91], [142, 115], [225, 104], [325, 117], [387, 89], [446, 104], [165, 206], [356, 228]];
+const TEAM_SPOTS = [
+  ['oleg', 116, 185, 1.18],
+  ['ivan', 314, 177, 1.14],
+  ['dasha', 218, 212, 1.35],
+  ['sultan', 397, 213, 1.34],
+];
 
 /** Level 4: lights out. Find the hints with a torch, dial the code on the meter. */
 export class BlackoutScene extends LevelScene {
@@ -28,26 +35,30 @@ export class BlackoutScene extends LevelScene {
 
     // The room, drawn lit; darkness goes over it.
     this.cameras.main.setBackgroundColor(0x2b2f3a);
-    if (!drawBackdrop(this, 'blackout')) this.add.rectangle(0, 200, W, 70, 0x3b3340).setOrigin(0);
-    [[120, 160], [220, 160], [320, 160]].forEach(([x, y]) => this.add.rectangle(x, y, 70, 8, 0x8a6a4a).setOrigin(0));
-    ['oleg', 'dasha', 'ivan', 'sultan'].forEach((id, i) => {
-      const x = 150 + i * 70;
-      footShadow(this, x, 201, 14);
-      drawFigure(this, x, 200, id);
-    });
-    this.add.rectangle(METER.x, METER.y, METER.w, METER.h, 0x777788).setOrigin(0).setStrokeStyle(2, 0xcccccc);
-    this.add.rectangle(METER.x + 8, METER.y + 18, METER.w - 16, 16, 0x111111).setOrigin(0);
-    text(this, METER.x + METER.w / 2, METER.y + 6, 'ЩИТОК', { origin: [0.5, 0], color: 0x111111 });
-    text(this, METER.x + METER.w / 2, METER.y + 22, '- - - -', { origin: [0.5, 0], color: C.red });
+    if (!drawBackdrop(this, 'blackout')) {
+      this.add.rectangle(0, 154, W, 116, 0x3b3340).setOrigin(0);
+      this.add.rectangle(METER.x, METER.y, METER.w, METER.h, 0x626e88).setOrigin(0).setStrokeStyle(1, 0x9aabc2);
+    }
+    for (const [id, x, y, scale] of TEAM_SPOTS) {
+      footShadow(this, x, y + 1, Math.round(scale * 16));
+      drawFigure(this, x, y, id, { scale });
+    }
+    this.add.circle(METER.x + 22, METER.y + 22, 1.5, C.yellow);
     const spots = Phaser.Utils.Array.Shuffle([...NOTE_SPOTS]).slice(0, 4);
     spots.forEach(([x, y], i) => {
-      this.add.rectangle(x, y, 52, 22, 0xfff3b0).setOrigin(0.5).setAngle(Phaser.Math.Between(-8, 8));
-      text(this, x, y, `${i + 1}-я: ${this.code[i]}`, { origin: 0.5, color: 0x332200 });
+      const paper = this.add.rectangle(0, 0, 28, 14, 0xfff3b0).setStrokeStyle(1, 0x957348);
+      const tape = this.add.rectangle(0, -6, 9, 3, 0xd8b783);
+      const clue = text(this, 0, 1, `${i + 1}: ${this.code[i]}`, { origin: 0.5, size: 6, color: 0x332200 });
+      this.add.container(x, y, [paper, tape, clue]).setAngle(Phaser.Math.Between(-6, 6));
     });
 
-    this.make.graphics({ x: 0, y: 0 }, false).fillStyle(0xffffff).fillCircle(R, R, R).generateTexture('torch', R * 2, R * 2);
+    if (!this.textures.exists('blackout_torch')) {
+      const mask = this.make.graphics({ x: 0, y: 0, add: false });
+      mask.fillStyle(0xffffff).fillCircle(R, R, R).generateTexture('blackout_torch', R * 2, R * 2);
+      mask.destroy();
+    }
     this.dark = this.add.renderTexture(0, 0, W, H).setOrigin(0).setDepth(10);
-    this.torch = { x: W / 2, y: H / 2 };
+    this.torch = { x: W / 2, y: 158 };
     this.timer = text(this, W - 8, 8, '', { origin: [1, 0], depth: 20 });
     text(this, 8, 8, 'Отключение света', { color: C.accent, depth: 20 });
     this.help = hint(this, 8, H - 14, [['confirm', 'щиток (подойди фонариком)']], { depth: 20 });
@@ -64,7 +75,7 @@ export class BlackoutScene extends LevelScene {
   drawDark() {
     this.dark.clear();
     this.dark.fill(0x000000, 0.96);
-    this.dark.erase('torch', this.torch.x - R, this.torch.y - R);
+    this.dark.erase('blackout_torch', this.torch.x - R, this.torch.y - R);
   }
 
   nearMeter() {
@@ -107,14 +118,14 @@ export class BlackoutScene extends LevelScene {
     beep(440, 0.05);
     const d = 30;
     this.panel = [
-      this.add.rectangle(W / 2, H / 2, 300, 170, 0x1a1a22).setStrokeStyle(2, 0x9999aa),
-      text(this, W / 2, H / 2 - 74, 'Код щитка', { origin: [0.5, 0], color: C.accent }),
-      text(this, W / 2, H / 2 + 72, `${input.label('up')}${input.label('down')} цифра  ${input.label('confirm')} проверить  ${input.label('cancel')} назад`, { origin: [0.5, 1], color: C.gray }),
+      this.add.rectangle(W / 2, H / 2, 286, 128, 0x1a1a22).setStrokeStyle(2, 0x9999aa),
+      text(this, W / 2, H / 2 - 53, 'Код щитка', { origin: [0.5, 0], color: C.accent }),
+      text(this, W / 2, H / 2 + 54, `${input.label('up')}${input.label('down')} цифра  ${input.label('confirm')} проверить  ${input.label('cancel')} назад`, { origin: [0.5, 1], size: 7, color: C.gray }),
     ];
-    this.digits = [0, 1, 2, 3].map((i) => text(this, W / 2 - 1.5 * d + i * d, H / 2 - 40, '0', { origin: 0.5, size: 16 }));
-    this.slotMark = this.add.rectangle(0, H / 2 - 40, 22, 26).setStrokeStyle(2, C.accent);
-    this.result = text(this, W / 2, H / 2 - 14, '', { origin: [0.5, 0], align: 'center' });
-    this.hist = text(this, W / 2, H / 2 + 8, '', { origin: [0.5, 0], color: C.gray, align: 'center' });
+    this.digits = [0, 1, 2, 3].map((i) => text(this, W / 2 - 1.5 * d + i * d, H / 2 - 24, '0', { origin: 0.5, size: 16 }));
+    this.slotMark = this.add.rectangle(0, H / 2 - 24, 22, 26).setStrokeStyle(2, C.accent);
+    this.result = text(this, W / 2, H / 2 + 2, '', { origin: [0.5, 0], align: 'center' });
+    this.hist = text(this, W / 2, H / 2 + 14, '', { origin: [0.5, 0], color: C.gray, align: 'center' });
     [...this.panel, ...this.digits, this.slotMark, this.result, this.hist].forEach((o) => o.setDepth(30));
     this.renderPanel();
   }
