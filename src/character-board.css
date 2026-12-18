@@ -127,3 +127,19 @@ figcaption { margin-top: 6px; }
 .stage-team .media canvas { width: 100%; }
 .stage-prop { width: 104px; }
 .stage-prop img { display: block; width: 100%; image-rendering: pixelated; }
+
+.stage-statues { margin-top: 20px; }
+.stage-statues h4 { margin: 0 0 8px; }
+.statue-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.statue-grid figure { min-width: 0; }
+.statue-grid img { image-rendering: pixelated; height: 88%; max-width: 90%; object-fit: contain; }
+.statue-grid figcaption { display: grid; gap: 3px; }
+.statue-grid strong { color: #f5f2e8; }
+
+@media (max-width: 680px) {
+  .statue-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

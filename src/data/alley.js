@@ -1,7 +1,12 @@
-// Аллея славы: те, кто был с нами в 2026. ЧЕРНОВИК: TODO заказчик — полный список и тексты.
 export const ALLEY = [
-  { characterId: 'alexander', text: 'Спасибо за идеи и за то, что всегда был на связи.' },
-  { characterId: 'zhanna', text: 'Помнила каждого студента. Мы помним тебя.' },
-  { characterId: 'kirill', text: 'Самые быстрые ответы в чате во всей школе.' },
-  { characterId: 'nastya', text: 'Находила выход из любой ситуации.' },
+  { id: 'kirill', name: 'Кирилл', team: 'Продажи' },
+  { id: 'sasha', name: 'Саша', team: 'Продажи' },
+  { id: 'nastya', name: 'Настя', team: 'Продажи' },
+  { id: 'vika', name: 'Вика', team: 'Продажи' },
+  { id: 'kairat', name: 'Кайрат', team: 'Саппорт' },
+  { id: 'sanzhar', name: 'Санжар', team: 'Саппорт' },
+  { id: 'zhanna', name: 'Жанна', team: 'Саппорт' },
+  { id: 'taya', name: 'Тая', team: 'Саппорт' },
+  { id: 'dzhanibek', name: 'Джанибек', team: 'Саппорт' },
+  { id: 'ilya', name: 'Илья', team: 'Саппорт' },
 ];

@@ -139,5 +139,65 @@
   "frameHeight": 36,
   "frameWidth": 46,
   "frames": 1
+ },
+ "statue_dzhanibek": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 42,
+  "frames": 1
+ },
+ "statue_ilya": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 40,
+  "frames": 1
+ },
+ "statue_kairat": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 48,
+  "frames": 1
+ },
+ "statue_kirill": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 50,
+  "frames": 1
+ },
+ "statue_nastya": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 52,
+  "frames": 1
+ },
+ "statue_sanzhar": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 42,
+  "frames": 1
+ },
+ "statue_sasha": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 50,
+  "frames": 1
+ },
+ "statue_taya": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 40,
+  "frames": 1
+ },
+ "statue_vika": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 38,
+  "frames": 1
+ },
+ "statue_zhanna": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 40,
+  "frames": 1
  }
 }

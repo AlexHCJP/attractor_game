@@ -11,6 +11,10 @@ const screenshots = import.meta.glob('../stage-previews/*.png', {
   eager: true, query: '?url', import: 'default',
 });
 
+const statueImages = import.meta.glob('./art/statue_*.png', {
+  eager: true, query: '?url', import: 'default',
+});
+
 const inventory = ITEMS.map(({ name, count }) => `${name} ×${count}`);
 const battleParts = ['Шкалы здоровья', 'Меню действий', 'Эффекты атак', ...inventory];
 const assetIds = { twinA: 'student_a', twinB: 'student_b', cig: 'cigarette', year: 'year2026' };
@@ -37,8 +41,7 @@ const sceneKits = {
   },
   alley: {
     backdrop: 'Аллея ночью', heroes: ['dasha'],
-    props: ['Дорожка', 'Фонари', 'Таблички', 'Портреты и таблички с инициалами'],
-    copy: ALLEY.map(({ characterId, text }) => `${CHARACTERS[characterId].name} · ${text}`),
+    props: ['Дорожка', 'Фонари', 'Статуи на постаментах', 'Именные таблички'],
   },
   boss: { backdrop: 'Арена 2026', props: ['Фазы босса', 'Реплики переходов'] },
   finale: { backdrop: 'Новогоднее небо', heroes: CAST, props: ['Конфетти', 'Групповой выход', 'Титры'] },
@@ -160,6 +163,32 @@ export function renderStages() {
         return name ? `${name} · ${line}` : line;
       }));
       assets.append(script);
+    }
+    if (level.key === 'alley') {
+      const gallery = node('section', null, 'stage-statues');
+      gallery.append(node('h4', 'Статуи Аллеи героев'));
+      const figures = node('div', null, 'statue-grid');
+      for (const { id, name, team } of ALLEY) {
+        const figure = node('figure');
+        figure.dataset.statue = id;
+        const surface = node('div', null, 'media game-look');
+        const url = statueImages['./art/statue_' + id + '.png'];
+        if (url) {
+          const image = node('img');
+          image.src = url;
+          image.alt = 'Статуя · ' + name;
+          image.loading = 'lazy';
+          surface.append(image);
+        } else {
+          surface.append(node('span', 'Нет спрайта'));
+        }
+        const caption = node('figcaption');
+        caption.append(node('strong', name), node('span', team));
+        figure.append(surface, caption);
+        figures.append(figure);
+      }
+      gallery.append(figures);
+      details.append(gallery);
     }
     if (cast.childElementCount) content.append(cast);
     content.append(assets);
