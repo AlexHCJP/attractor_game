@@ -1,20 +1,20 @@
 {
  "anim_alexander": {
   "body": 80,
-  "frameHeight": 97,
-  "frameWidth": 87,
+  "frameHeight": 93,
+  "frameWidth": 100,
   "frames": 5
  },
  "anim_anton": {
   "body": 80,
-  "frameHeight": 90,
-  "frameWidth": 70,
+  "frameHeight": 104,
+  "frameWidth": 98,
   "frames": 5
  },
  "anim_artem": {
   "body": 80,
   "frameHeight": 100,
-  "frameWidth": 80,
+  "frameWidth": 102,
   "frames": 5
  },
  "anim_dinara": {
@@ -37,8 +37,8 @@
  },
  "anim_nurbol": {
   "body": 80,
-  "frameHeight": 97,
-  "frameWidth": 79,
+  "frameHeight": 99,
+  "frameWidth": 110,
   "frames": 5
  },
  "anim_oleg": {
@@ -49,8 +49,8 @@
  },
  "anim_rustam": {
   "body": 80,
-  "frameHeight": 83,
-  "frameWidth": 61,
+  "frameHeight": 82,
+  "frameWidth": 102,
   "frames": 5
  },
  "anim_sultan": {
@@ -66,8 +66,9 @@
   "frames": 5
  },
  "hero_anton": {
-  "frameHeight": 72,
-  "frameWidth": 47,
+  "body": 80,
+  "frameHeight": 104,
+  "frameWidth": 98,
   "frames": 1
  },
  "hero_dinara": {
