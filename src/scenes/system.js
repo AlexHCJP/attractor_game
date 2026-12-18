@@ -53,10 +53,10 @@ export class DefeatScene extends Phaser.Scene {
     text(this, W / 2, 70, 'Не вышло', { origin: 0.5, size: 16, color: C.red });
     text(this, W / 2, 96, LEVELS[index].title, { origin: 0.5, color: C.gray });
     const items = ['Ещё раз', ...(canSkip ? ['Пропустить уровень'] : []), 'На карту'];
-    const i = await new Menu(this, W / 2 - 70, 130, items).choose();
+    const i = await new Menu(this, W / 2 - 70, 130, items, { cancelable: true }).choose();
     if (items[i] === 'Ещё раз') startLevel(this, index);
     else if (items[i] === 'Пропустить уровень') completeLevel(this, index);
-    else this.scene.start('Map', { at: index });
+    else this.scene.start('Map', { at: index }); // «На карту» or Esc
   }
 }
 
@@ -83,7 +83,11 @@ export class PauseScene extends Phaser.Scene {
 /** Always running: opens the pause over the current level. */
 export class WatchScene extends Phaser.Scene {
   constructor() { super('Watch'); }
-  create() { input.onDisconnect(() => this.pause()); }
+  create() {
+    input.onDisconnect(() => this.pause());
+    // Esc / ○ that no level used this frame (they consume() theirs) opens the pause, with «На карту».
+    this.game.events.on('poststep', () => { if (input.justPressed('cancel')) this.pause(); });
+  }
   update() { if (input.justPressed('pause')) this.pause(); }
   pause() {
     if (this.scene.isActive('Pause')) return;
