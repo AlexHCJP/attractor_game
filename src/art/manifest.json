@@ -254,6 +254,18 @@
   "frameWidth": 46,
   "frames": 1
  },
+ "runner_pigeon": {
+  "body": 44,
+  "frameHeight": 46,
+  "frameWidth": 60,
+  "frames": 2
+ },
+ "runner_sultan": {
+  "body": 80,
+  "frameHeight": 82,
+  "frameWidth": 60,
+  "frames": 3
+ },
  "statue_dzhanibek": {
   "body": 90,
   "frameHeight": 92,

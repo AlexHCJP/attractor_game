@@ -7,6 +7,8 @@ import { ITEMS } from './data/items.js';
 import { COURSES, FAKE_COURSES, NAMES, RULES_TEXT } from './data/passport.js';
 import { QUESTIONS } from './data/questions.js';
 import { BACKDROPS, enemyArtKey } from './ui/art.js';
+import runnerMotion from './art/runner_sultan.png?url';
+import runnerPigeon from './art/runner_pigeon.png?url';
 import sageHat from './art/prop_sage_hat.png?url';
 
 const screenshots = import.meta.glob('../stage-previews/*.png', {
@@ -22,7 +24,7 @@ const battleParts = ['Шкалы здоровья', 'Меню действий',
 const sceneKits = {
   map: { backdrop: 'Карта мира', heroes: MAP_PARTY, props: ['Точки этапов', 'Дороги', 'Река и мост', 'Замок', 'Дома', 'Коровы'] },
   intro: { backdrop: 'Класс школы', heroes: CAST, props: ['Доска', 'Метки знакомства', 'Счётчик встреч'] },
-  runner: { backdrop: 'Улица Алматы', heroes: [RUNNER_HERO], props: ['Машины', 'Автобусы', 'Листовки', 'Дорога', 'Вход в школу', 'Счётчик пути'] },
+  runner: { backdrop: 'Улица Алматы', heroes: [RUNNER_HERO], props: ['Машины', 'Автобусы', 'Низко летящие голуби', 'Дорога', 'Вход в школу', 'Счётчик пути'] },
   student: { backdrop: 'Коридор школы' },
   elder: { backdrop: 'Пустая аудитория', props: ['Шляпа Старца в катсцене и в бою', 'Превращение Олега', 'Панель вопросов'], copy: [`Вопросы старца в коде: ${QUESTIONS.length} (черновик)`] },
   blackout: { backdrop: 'Офис без света', heroes: ['oleg', 'dasha', 'ivan', 'sultan'], props: ['Столы', 'Фонарь', 'Счётчик', 'Записки', 'Панель с комбинацией'] },
@@ -164,6 +166,17 @@ export function renderStages() {
       image.alt = 'Остроконечная шляпа Старца';
       prop.append(image, node('figcaption', 'Шляпа Старца в катсцене и в бою'));
       assets.append(prop);
+    }
+    if (level.key === 'runner') {
+      for (const [url, caption] of [[runnerMotion, 'Два шага бега и пригибание Султана'], [runnerPigeon, 'Взмах крыльев голубя']]) {
+        const figure = node('figure', null, 'stage-strip');
+        const image = node('img');
+        image.src = url;
+        image.alt = caption;
+        image.loading = 'lazy';
+        figure.append(image, node('figcaption', caption));
+        assets.append(figure);
+      }
     }
     list(assets, 'Тексты и данные', kit.copy);
     if (battle) {

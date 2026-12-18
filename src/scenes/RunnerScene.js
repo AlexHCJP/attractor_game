@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { LevelScene } from './LevelScene.js';
-import { FINISH, RUNNER_OBSTACLES, hitsObstacle, jumpHeight, nextObstacle, speedAt } from '../core/runner.js';
+import { FINISH, RUNNER_OBSTACLES, hitsObstacle, jumpHeight, nextObstacle, runnerClock, speedAt } from '../core/runner.js';
 import { RUNNER_HERO } from '../data/levels.js';
 import { input } from '../core/input.js';
 import { beep } from '../core/sfx.js';
@@ -13,9 +13,13 @@ import { W, H, C } from '../ui/theme.js';
 const GROUND = 228;
 const PX = 70;
 const PLAYER_SCALE = 1.5;
-const DUCK_SCALE = 0.75;
+const RUN_HEIGHT = 45;
+const DUCK_HEIGHT = 33;
+const PLAYER_MOTION = 'runner_' + RUNNER_HERO;
+const DUCK_FRAME = 2;
+const PIGEON_FLAP = 'runner-pigeon-flap';
 
-/** Level 1: Sultan runs to work. Jump over cars and buses, duck under flyers. */
+/** Level 1: Sultan runs to work. Jump over cars and buses, duck under low-flying pigeons. */
 export class RunnerScene extends LevelScene {
   constructor() { super('Runner'); }
 
@@ -36,20 +40,30 @@ export class RunnerScene extends LevelScene {
 
     this.shadow = footShadow(this, PX, GROUND + 1, 21);
     this.player = drawFigure(this, PX, GROUND, RUNNER_HERO, { scale: PLAYER_SCALE });
+    [this.playerSprite] = this.player.list;
     this.jumpTime = null;
     this.distance = 0;
     this.nextAt = 300;
     this.obstacles = [];
     this.running = false;
     this.school = null;
+    if (!this.anims.exists(PIGEON_FLAP)) {
+      this.anims.create({
+        key: PIGEON_FLAP,
+        frames: this.anims.generateFrameNumbers('runner_pigeon', { start: 0, end: 1 }),
+        frameRate: 8,
+        repeat: -1,
+      });
+    }
 
     this.bar = this.add.rectangle(120, 12, 0, 6, C.accent).setOrigin(0).setDepth(20);
     this.add.rectangle(120, 12, 240, 6, 0x000000, 0.4).setOrigin(0).setStrokeStyle(1, 0xffffff);
     text(this, 8, 10, 'Опоздание', { color: 0x101018 });
-    this.clock = text(this, W - 8, 10, '', { origin: [1, 0], color: 0x101018 });
+    this.clock = text(this, W - 8, 10, runnerClock(0), { origin: [1, 0], color: 0x101018 });
     hint(this, 8, H - 14, [['up', 'прыжок'], ['down', 'пригнуться']], { color: 0xffffff });
 
-    await new Dialog(this).lines([[RUNNER_HERO, '8:40! Занятие в 9:00. Если опоздаю — Динара не простит. Бегу!']]);
+    await new Dialog(this).lines([[RUNNER_HERO, '12:40! Работа начинается в 13:00. Машины перепрыгиваю, под голубями пригибаюсь. Бегу!']]);
+    this.spawn('pigeon');
     this.running = true;
   }
 
@@ -89,10 +103,9 @@ export class RunnerScene extends LevelScene {
     } else if (kind === 'bus') {
       parts = [r(0, 0, w, 26, 0xffc928), r(0, 18, w, 3, 0x2a7a3a), ...[3, 15, 27, 39].map((x) => r(x, 4, 9, 8, 0xbfe6ff)), r(49, 4, 7, 14, 0xbfe6ff), r(6, 25, 9, 5, 0x111111), r(42, 25, 9, 5, 0x111111)];
     } else {
-      // TODO заказчик: «пшечки» — пока птичка.
-      const wing = r(3, -3, 8, 4, 0x222233);
-      parts = [r(0, 2, 14, 5, 0x222233), r(11, 2, 4, 2, 0xffb23f), wing];
-      this.tweens.add({ targets: wing, scaleY: -1, yoyo: true, repeat: -1, duration: 160 });
+      const pigeon = this.add.sprite(w / 2, h, 'runner_pigeon', 0)
+        .setOrigin(0.5, 1).setDisplaySize(w, h).play(PIGEON_FLAP);
+      parts = [pigeon, text(this, w / 2, -8, input.label('down'), { origin: 0.5, color: C.yellow })];
     }
     const box = this.add.container(W + 10, GROUND - h - lift, parts);
     this.obstacles.push({ box, kind });
@@ -123,9 +136,13 @@ export class RunnerScene extends LevelScene {
       lift = jumpHeight(this.jumpTime);
       if (lift === 0) this.jumpTime = null;
     }
-    const sy = this.jumpTime === null && input.isDown('down') ? DUCK_SCALE : PLAYER_SCALE;
-    const playerHeight = 24 * sy;
-    this.player.setScale(PLAYER_SCALE, sy).setY(GROUND - lift - playerHeight);
+    const ducking = this.jumpTime === null && input.isDown('down');
+    const playerHeight = ducking ? DUCK_HEIGHT : RUN_HEIGHT;
+    const frame = ducking ? DUCK_FRAME : lift > 0 ? 0 : Math.floor(this.distance / 27) % 2;
+    if (this.playerSprite.texture.key !== PLAYER_MOTION || this.playerSprite.frame.name !== frame) {
+      this.playerSprite.setTexture(PLAYER_MOTION, frame);
+    }
+    this.player.setY(GROUND - lift - 24 * PLAYER_SCALE);
     this.shadow.setAlpha(0.42 - lift / 320);
 
     // Obstacles.
@@ -143,11 +160,10 @@ export class RunnerScene extends LevelScene {
     }
     this.obstacles = this.obstacles.filter((o) => (o.box.x > -80 ? true : (o.box.destroy(), false)));
 
-    // Progress and the clock: 8:40 → 9:00.
+    // Progress from 12:40 to the last minute before the shift.
     const p = Math.min(1, this.distance / FINISH);
     this.bar.width = 240 * p;
-    const mins = 40 + Math.floor(p * 19);
-    this.clock.setText(`8:${mins}`);
+    this.clock.setText(runnerClock(this.distance));
 
     if (this.distance >= FINISH - 300 && !this.school) {
       this.school = this.add.container(W + 10, GROUND - 80, [
@@ -173,7 +189,7 @@ export class RunnerScene extends LevelScene {
   async arrive() {
     this.running = false;
     beep(880, 0.1); beep(1320, 0.15, { at: 0.1 });
-    await new Dialog(this).lines([[RUNNER_HERO, '8:59. Успел! Даже кофе взять успею.']]);
+    await new Dialog(this).lines([[RUNNER_HERO, '12:59. Успел к началу работы!']]);
     this.complete();
   }
 }
