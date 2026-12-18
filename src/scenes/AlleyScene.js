@@ -1,22 +1,23 @@
 import Phaser from 'phaser';
 import { LevelScene } from './LevelScene.js';
 import { ALLEY } from '../data/alley.js';
-import { CHARACTERS } from '../data/characters.js';
 import { input } from '../core/input.js';
-import { drawFigure, drawPortrait } from '../ui/figure.js';
+import { drawFigure } from '../ui/figure.js';
 import { Dialog } from '../ui/dialog.js';
 import { text, hint } from '../ui/text.js';
 import { W, H, C } from '../ui/theme.js';
 
 const GROUND = 200;
-const STEP = 170;
+const FIRST_STATUE_X = 146;
+const STATUE_STEP = 138;
+const STATUE_FEET = 142;
 
-/** Level 10: a warm walk past plaques of those who were with us in 2026. */
+/** Level 10: a walk past the statues of the sales and support teams. */
 export class AlleyScene extends LevelScene {
   constructor() { super('Alley'); }
 
   async create() {
-    const length = 200 + ALLEY.length * STEP + 160;
+    const length = FIRST_STATUE_X + (ALLEY.length - 1) * STATUE_STEP + 204;
     this.cameras.main.setBackgroundColor(0x1c1430);
     this.cameras.main.setBounds(0, 0, length, H);
     this.add.rectangle(0, GROUND, length, H - GROUND, 0x2e2438).setOrigin(0);
@@ -26,14 +27,18 @@ export class AlleyScene extends LevelScene {
       this.add.circle(x, GROUND - 72, 5, 0xffd98a);
       this.add.circle(x, GROUND - 72, 16, 0xffd98a, 0.12);
     }
-    ALLEY.forEach((a, i) => {
-      const x = 260 + i * STEP;
-      const ch = CHARACTERS[a.characterId];
-      this.add.rectangle(x, GROUND - 4, 4, 30, 0x6a5040).setOrigin(0.5, 1);
-      this.add.rectangle(x, GROUND - 98, 150, 100, 0x2a2140).setStrokeStyle(2, 0xffd98a);
-      drawPortrait(this, x - 70, GROUND - 142, ch);
-      text(this, x - 32, GROUND - 134, ch.name, { color: 0xffd98a });
-      text(this, x - 70, GROUND - 104, a.text, { wrap: 140, color: 0xffffff });
+    ALLEY.forEach(({ id, name, team }, i) => {
+      const x = FIRST_STATUE_X + i * STATUE_STEP;
+      this.add.rectangle(x, GROUND - 54, 74, 8, 0x88818f).setStrokeStyle(1, 0xb0a6ad);
+      this.add.rectangle(x, GROUND - 30, 60, 40, 0x544d62).setStrokeStyle(1, 0x393346);
+      this.add.rectangle(x, GROUND - 9, 76, 6, 0x6d6478);
+      this.add.rectangle(x, GROUND - 29, 70, 28, 0x30283c).setStrokeStyle(1, 0xa78956);
+      const key = 'statue_' + id;
+      if (this.textures.exists(key)) {
+        this.add.image(x, STATUE_FEET, key, 0).setOrigin(0.5, 1);
+      }
+      text(this, x, GROUND - 37, name, { origin: 0.5, color: 0xffd98a });
+      text(this, x, GROUND - 23, team, { origin: 0.5, color: 0xd8c8c8, size: 7 });
     });
     // Falling lights.
     this.time.addEvent({
@@ -47,9 +52,9 @@ export class AlleyScene extends LevelScene {
     this.length = length;
     this.walker = drawFigure(this, 60, GROUND, 'dasha', { scale: 1.5 });
     this.cameras.main.startFollow(this.walker, true, 0.1, 0.1, -60, 0);
-    text(this, 8, 8, 'Аллея славы', { color: 0xffd98a }).setScrollFactor(0);
+    text(this, 8, 8, 'Аллея героев', { color: 0xffd98a }).setScrollFactor(0);
     hint(this, 8, H - 14, [['right', 'идти']]).setScrollFactor(0);
-    await new Dialog(this).lines([[null, 'Не все дошли с нами до 2027. Но каждый оставил след.']]);
+    await new Dialog(this).lines([[null, 'Аллея героев. Здесь команда продаж и саппорта.']]);
     this.walking = true;
   }
 

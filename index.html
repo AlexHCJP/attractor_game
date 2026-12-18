@@ -6,11 +6,24 @@
   <title>Attractor: Победить 2026</title>
   <style>
     html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-    #game { width: 100vw; height: 100vh; }
+    body { display: flex; flex-direction: column; }
+    #game { width: 100%; flex: 1; min-height: 0; }
+    #test-stage-toolbar:not([hidden]) {
+      display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem;
+      padding: .65rem 1rem; background: #17191d; color: #f5f2e8; font: .95rem system-ui, sans-serif;
+    }
+    #test-stage-toolbar a {
+      padding: .35rem .6rem; border: 1px solid #e6bc6c; border-radius: 5px;
+      color: #e6bc6c; text-underline-offset: 3px;
+    }
     canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
   </style>
 </head>
 <body>
+  <header id="test-stage-toolbar" hidden>
+    <a href="./characters.html#stage-kits">← Назад к этапу</a>
+    <span></span>
+  </header>
   <div id="game"></div>
   <script type="module" src="/src/main.js"></script>
 </body>

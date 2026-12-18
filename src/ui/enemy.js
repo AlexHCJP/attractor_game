@@ -1,9 +1,25 @@
 import Phaser from 'phaser';
 import { drawFigure } from './figure.js';
 import { text } from './text.js';
+import { enemyArtKey } from './art.js';
 
 /** Draws a battle enemy with its feet at (x, y). Returns { box, height }. */
-export function drawEnemy(scene, x, y, e) {
+export function drawEnemy(scene, x, y, e, { maxWidth = Infinity } = {}) {
+  const key = enemyArtKey(e.id);
+  if (scene.textures.exists(key)) {
+    const isBoss = e.look === 'year';
+    const sprite = scene.add.image(0, 0, key, 0).setOrigin(0.5, 1);
+    const widthLimit = Math.min(maxWidth, isBoss ? 124 : 64);
+    const scale = Math.min((isBoss ? 70 : 64) / sprite.height, widthLimit / sprite.width);
+    sprite.setScale(scale);
+    const box = scene.add.container(x, y, [sprite]);
+    const height = Math.ceil(sprite.displayHeight);
+    if (isBoss) {
+      scene.tweens.add({ targets: sprite, scale: scale * 1.06, yoyo: true, repeat: -1, duration: 500, ease: 'Sine.inOut' });
+    }
+    if (e.look === 'cigarette' || e.look === 'puma') smoke(scene, x, y - height);
+    return { box, height };
+  }
   const r = (px, py, w, h, c) => scene.add.rectangle(px, py, w, h, c).setOrigin(0);
   if (e.look === 'cigarette') {
     const parts = [r(0, 0, 12, 58, 0xf2f2f2), r(0, 44, 12, 14, 0xe0a050), r(0, -4, 12, 5, 0xff6a2a)];
@@ -28,12 +44,19 @@ export function drawEnemy(scene, x, y, e) {
     const box = scene.add.container(0, 0, [t]);
     return { box, height: 60 };
   }
-  const box = drawFigure(scene, x, y, e, { scale: 2.5, flip: true });
-  if (e.hat) {
-    // Hat drawn in figure coordinates (head at 4..12, top at 0).
-    box.add([r(1, -1, 14, 2, 0x111111), r(4, -7, 8, 6, 0x111111), r(4, -3, 8, 1, 0xc0392b)]);
+  const hasHat = e.hat && scene.textures.exists(e.hat);
+  const box = drawFigure(scene, x, y, e, { scale: hasHat ? 2 : 2.5, flip: true });
+  if (hasHat) {
+    if (box.pose) {
+      const [sprite] = box.list;
+      // Hide the crown of the hair behind the lowered brim.
+      sprite.setCrop(0, 14, sprite.width, sprite.height - 14);
+    }
+    const hat = scene.add.image(8, 0.5, e.hat, 0).setOrigin(0.5, 1).setScale(0.36, 0.31).setFlipX(true);
+    box.add(hat);
+    return { box, height: 80 };
   }
-  return { box, height: 64 };
+  return { box, height: box.pose ? 80 : 64 };
 }
 
 function smoke(scene, x, y) {

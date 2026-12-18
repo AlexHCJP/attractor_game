@@ -1,3 +1,5 @@
+export const RUNNER_HERO = 'sultan';
+
 // The game in order. `scene` is a Phaser scene key; `data` goes to its init().
 export const LEVELS = [
   { key: 'intro', scene: 'Intro', title: 'Знакомство' },
@@ -10,7 +12,7 @@ export const LEVELS = [
   { key: 'passport', scene: 'Passport', title: 'Приёмная комиссия' },
   { key: 'smoking', scene: 'Battle', title: 'Курилка', data: { battle: 'smoking' } },
   { key: 'support', scene: 'Support', title: 'Саппорт' },
-  { key: 'alley', scene: 'Alley', title: 'Аллея славы' },
+  { key: 'alley', scene: 'Alley', title: 'Аллея героев' },
   { key: 'boss', scene: 'Battle', title: 'Босс: 2026', data: { battle: 'boss2026' } },
   { key: 'finale', scene: 'Finale', title: '2027' },
 ];

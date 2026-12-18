@@ -2,7 +2,18 @@ import { LEVELS } from '../data/levels.js';
 
 const KEY = 'attractor2026.progress';
 // Read lazily, inside try: some browsers throw on touching localStorage.
-const store = (s) => s ?? globalThis.localStorage;
+let temporary;
+const store = (s) => s ?? temporary ?? globalThis.localStorage;
+
+export function useTemporaryProgress(level) {
+  const entries = new Map();
+  temporary = {
+    getItem: (key) => entries.get(key) ?? null,
+    setItem: (key, value) => entries.set(key, value),
+    removeItem: (key) => entries.delete(key),
+  };
+  save({ level });
+}
 
 export function load(storage) {
   try {

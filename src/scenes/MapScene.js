@@ -1,9 +1,10 @@
 import Phaser from 'phaser';
-import { MAP_POINTS, step } from '../core/map.js';
+import { MAP_DISTANCES, MAP_POINTS, roadPosition, step } from '../core/map.js';
 import { load } from '../core/save.js';
 import { isAdmin } from '../core/admin.js';
 import { startLevel } from '../core/flow.js';
 import { LEVELS } from '../data/levels.js';
+import { MAP_PARTY } from '../data/characters.js';
 import { input } from '../core/input.js';
 import { beep } from '../core/sfx.js';
 import { drawFigure } from '../ui/figure.js';
@@ -11,6 +12,8 @@ import { text, hint } from '../ui/text.js';
 import { W, H, C } from '../ui/theme.js';
 
 const RIVER_Y = 182;
+const PARTY_SCALE = 0.78;
+const PARTY_SPACING = 26;
 
 /** The world map: walk the road between open levels, confirm to play one. */
 export class MapScene extends Phaser.Scene {
@@ -37,14 +40,58 @@ export class MapScene extends Phaser.Scene {
       if (i === this.unlocked && i > 0) this.tweens.add({ targets: dot, scale: 1.4, yoyo: true, repeat: -1, duration: 500 });
       return dot;
     });
-    const [x, y] = MAP_POINTS[this.at];
-    this.hero = drawFigure(this, x, y - 6, 'sasha');
+    this.travelDirection = this.at === 0 ? -1 : 1;
+    this.party = MAP_PARTY.map((id, index) => ({
+      figure: drawFigure(this, 0, 0, id, { scale: PARTY_SCALE }),
+      distance: this.partyStop(index, this.travelDirection),
+    }));
+    this.placeParty();
 
     this.add.rectangle(0, 0, W, 18, 0x000000, 0.55).setOrigin(0).setDepth(20);
     this.title = text(this, 8, 5, '', { depth: 21 });
     hint(this, W - 8, 5, [['right', 'идти'], ['confirm', 'играть']], { origin: [1, 0], depth: 21 });
     this.moving = false;
     this.label();
+  }
+
+  partyStop(index, direction) {
+    return MAP_DISTANCES[this.at] - direction * index * PARTY_SPACING;
+  }
+
+  placeParty(progress = 1) {
+    for (const [index, member] of this.party.entries()) {
+      const [x, y] = roadPosition(member.distance);
+      const [aheadX] = roadPosition(member.distance + this.travelDirection);
+      const stride = Math.abs(Math.sin(member.distance / 5 + index)) * Math.sin(progress * Math.PI) * 2;
+      member.figure.setPosition(
+        Math.round(x - 8 * PARTY_SCALE),
+        Math.round(y - 24 * PARTY_SCALE - stride),
+      ).setDepth(y / 20);
+      const sprite = member.figure.list[0];
+      if (sprite?.setFlipX && Math.abs(aheadX - x) > 0.01) sprite.setFlipX(aheadX < x);
+    }
+  }
+
+  walkTo(next, direction) {
+    if (direction !== this.travelDirection) this.party.reverse();
+    this.travelDirection = direction;
+    this.at = next;
+    this.moving = true;
+    this.label();
+    const starts = this.party.map(({ distance }) => distance);
+    const stops = this.party.map((_, index) => this.partyStop(index, direction));
+    this.tweens.addCounter({
+      from: 0, to: 1,
+      duration: Math.max(240, Math.round(Math.abs(stops[0] - starts[0]) * 4.5)),
+      onUpdate: (tween) => {
+        const progress = tween.getValue();
+        this.party.forEach((member, index) => {
+          member.distance = Phaser.Math.Linear(starts[index], stops[index], progress);
+        });
+        this.placeParty(progress);
+      },
+      onComplete: () => { this.moving = false; },
+    });
   }
 
   label() {
@@ -60,12 +107,8 @@ export class MapScene extends Phaser.Scene {
     if (dir) {
       const next = step(this.at, dir, this.reach);
       if (next === this.at) { beep(200, 0.05); return; }
-      this.at = next;
-      this.moving = true;
-      const [x, y] = MAP_POINTS[next];
       beep(600, 0.04);
-      this.tweens.add({ targets: this.hero, x: x - 8, y: y - 30, duration: 260, onComplete: () => { this.moving = false; } });
-      this.label();
+      this.walkTo(next, dir);
       return;
     }
     if (input.justPressed('confirm')) { input.consume(); startLevel(this, this.at); }

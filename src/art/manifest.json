@@ -1,73 +1,158 @@
 {
  "anim_alexander": {
   "body": 80,
-  "frameHeight": 97,
-  "frameWidth": 87,
+  "frameHeight": 93,
+  "frameWidth": 100,
   "frames": 5
  },
  "anim_anton": {
   "body": 80,
-  "frameHeight": 90,
-  "frameWidth": 70,
+  "frameHeight": 104,
+  "frameWidth": 98,
   "frames": 5
  },
  "anim_artem": {
   "body": 80,
   "frameHeight": 100,
-  "frameWidth": 80,
+  "frameWidth": 102,
+  "frames": 5
+ },
+ "anim_dasha": {
+  "body": 80,
+  "frameHeight": 90,
+  "frameWidth": 118,
+  "frames": 5
+ },
+ "anim_davidlee": {
+  "body": 80,
+  "frameHeight": 86,
+  "frameWidth": 84,
   "frames": 5
  },
  "anim_dinara": {
   "body": 80,
-  "frameHeight": 84,
-  "frameWidth": 55,
+  "frameHeight": 98,
+  "frameWidth": 100,
+  "frames": 5
+ },
+ "anim_irina": {
+  "body": 80,
+  "frameHeight": 90,
+  "frameWidth": 82,
   "frames": 5
  },
  "anim_ivan": {
   "body": 80,
-  "frameHeight": 98,
-  "frameWidth": 84,
+  "frameHeight": 99,
+  "frameWidth": 90,
   "frames": 5
  },
  "anim_milana": {
   "body": 80,
-  "frameHeight": 83,
-  "frameWidth": 80,
+  "frameHeight": 92,
+  "frameWidth": 102,
+  "frames": 5
+ },
+ "anim_nikita": {
+  "body": 80,
+  "frameHeight": 95,
+  "frameWidth": 102,
+  "frames": 5
+ },
+ "anim_nurasyl": {
+  "body": 80,
+  "frameHeight": 109,
+  "frameWidth": 106,
   "frames": 5
  },
  "anim_nurbol": {
   "body": 80,
-  "frameHeight": 97,
-  "frameWidth": 79,
+  "frameHeight": 99,
+  "frameWidth": 110,
   "frames": 5
  },
  "anim_oleg": {
   "body": 80,
-  "frameHeight": 85,
-  "frameWidth": 73,
+  "frameHeight": 83,
+  "frameWidth": 100,
+  "frames": 5
+ },
+ "anim_ruslan": {
+  "body": 80,
+  "frameHeight": 82,
+  "frameWidth": 74,
   "frames": 5
  },
  "anim_rustam": {
   "body": 80,
-  "frameHeight": 83,
-  "frameWidth": 61,
+  "frameHeight": 82,
+  "frameWidth": 102,
   "frames": 5
  },
  "anim_sultan": {
   "body": 80,
-  "frameHeight": 85,
-  "frameWidth": 59,
+  "frameHeight": 82,
+  "frameWidth": 76,
   "frames": 5
  },
  "anim_timur": {
   "body": 80,
-  "frameHeight": 83,
-  "frameWidth": 59,
+  "frameHeight": 88,
+  "frameWidth": 68,
   "frames": 5
  },
- "hero_anton": {
+ "anim_zhanna": {
+  "body": 80,
+  "frameHeight": 90,
+  "frameWidth": 94,
+  "frames": 5
+ },
+ "enemy_cigarette": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 50,
+  "frames": 1
+ },
+ "enemy_iqos": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 48,
+  "frames": 1
+ },
+ "enemy_puma": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 76,
+  "frames": 1
+ },
+ "enemy_student": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 36,
+  "frames": 1
+ },
+ "enemy_student_a": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 36,
+  "frames": 1
+ },
+ "enemy_student_b": {
+  "body": 72,
+  "frameHeight": 74,
+  "frameWidth": 32,
+  "frames": 1
+ },
+ "enemy_year2026": {
+  "body": 70,
   "frameHeight": 72,
-  "frameWidth": 47,
+  "frameWidth": 138,
+  "frames": 1
+ },
+ "hero_anton": {
+  "body": 80,
+  "frameHeight": 104,
+  "frameWidth": 98,
   "frames": 1
  },
  "hero_dinara": {
@@ -75,14 +160,86 @@
   "frameWidth": 47,
   "frames": 1
  },
+ "hero_elder": {
+  "body": 80,
+  "frameHeight": 82,
+  "frameWidth": 38,
+  "frames": 1
+ },
  "hero_oleg": {
-  "frameHeight": 72,
-  "frameWidth": 46,
+  "body": 80,
+  "frameHeight": 83,
+  "frameWidth": 100,
   "frames": 1
  },
  "hero_timur": {
   "frameHeight": 72,
   "frameWidth": 56,
+  "frames": 1
+ },
+ "prop_sage_hat": {
+  "frameHeight": 36,
+  "frameWidth": 46,
+  "frames": 1
+ },
+ "statue_dzhanibek": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 42,
+  "frames": 1
+ },
+ "statue_ilya": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 40,
+  "frames": 1
+ },
+ "statue_kairat": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 48,
+  "frames": 1
+ },
+ "statue_kirill": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 50,
+  "frames": 1
+ },
+ "statue_nastya": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 52,
+  "frames": 1
+ },
+ "statue_sanzhar": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 42,
+  "frames": 1
+ },
+ "statue_sasha": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 50,
+  "frames": 1
+ },
+ "statue_taya": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 40,
+  "frames": 1
+ },
+ "statue_vika": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 38,
+  "frames": 1
+ },
+ "statue_zhanna": {
+  "body": 90,
+  "frameHeight": 92,
+  "frameWidth": 40,
   "frames": 1
  }
 }

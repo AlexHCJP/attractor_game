@@ -24,7 +24,7 @@ export const CHARACTERS = Object.fromEntries([
     { name: 'Молот', fx: slash(0xffb23f) },
     { name: 'Перезагрузка', effect: 'heal', power: 35, line: 'А ты пробовал выключить и включить?', fx: aura(0xffb23f) }),
   c('oleg', 'Олег', 0x6c8cff, 'wizard', 'Мудрый волшебник', 'Саппорт. Знает ответ на любой вопрос. И задаст его тебе.',
-    { name: 'Посох знаний', fx: bolt(0xbfd0ff) },
+    { name: 'Разряд знаний', fx: bolt(0xbfd0ff) },
     { name: 'Код-ревью', effect: 'damage', power: 26, line: 'Давай-ка посмотрим, что ты тут написал...', fx: bolt(0xffffff) }),
   c('ivan', 'Иван', 0x7ad46a, 'king', 'Король', 'Директор. Одним взглядом превращает хаос в план.',
     { name: 'Королевский меч', fx: slash(0xffe066) },
@@ -33,7 +33,7 @@ export const CHARACTERS = Object.fromEntries([
     { name: 'Стрела', fx: shot(0xd8c08a, '->') },
     { name: 'Рекурсия', effect: 'multi', power: 6, hits: 4, line: 'Чтобы понять рекурсию, надо понять рекурсию.', fx: shot(0x5fd38a, '->') }),
   c('sultan', 'Султан', 0xe0a050, 'dwarf', 'Гном-воин', 'Саппорт. Отвечает раньше, чем ты нажал «отправить».',
-    { name: 'Топор', fx: shot(0xcccccc, 'T', true) },
+    { name: 'Клубника', fx: shot(0xe04453) },
     { name: 'Тикет закрыт', effect: 'heal', power: 30, line: 'Решено. Следующий!', fx: aura(0xe0a050) }),
   c('artem', 'Артём', 0x3776ab, 'druid', 'Друид-змеезаклинатель', 'Преподаватель AI и Python. Нейросеть уже спросила у него совета.',
     { name: 'Укус питона', fx: shot(0x4fd04f, 'py') },
@@ -85,4 +85,6 @@ export const CHARACTERS = Object.fromEntries([
 export const initials = (name) => name.trim().split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 
 /** The people met in the intro, in order. */
+export const MAP_PARTY = ['timur', 'dinara', 'sultan', 'ivan'];
+
 export const CAST = ['dinara', 'anton', 'timur', 'oleg', 'ivan', 'nurbol', 'sultan', 'artem', 'dasha', 'irina', 'alexander', 'rustam', 'milana', 'nikita', 'davidlee', 'nurasyl'];

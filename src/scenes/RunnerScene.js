@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { LevelScene } from './LevelScene.js';
 import { FINISH, speedAt, nextObstacle } from '../core/runner.js';
+import { RUNNER_HERO } from '../data/levels.js';
 import { input } from '../core/input.js';
 import { beep } from '../core/sfx.js';
 import { drawFigure } from '../ui/figure.js';
@@ -13,7 +14,7 @@ const PX = 70;
 const GRAVITY = 1100;
 const JUMP = -340;
 
-/** Level 1: Sasha runs to work. Jump over cars and buses, duck under flyers. */
+/** Level 1: Sultan runs to work. Jump over cars and buses, duck under flyers. */
 export class RunnerScene extends LevelScene {
   constructor() { super('Runner'); }
 
@@ -27,7 +28,7 @@ export class RunnerScene extends LevelScene {
     this.add.rectangle(0, GROUND, W, 3, 0x9a9aa8).setOrigin(0);
     this.dashes = Array.from({ length: 9 }, (_, i) => this.add.rectangle(i * 60, GROUND + 20, 30, 3, 0xffffff).setOrigin(0));
 
-    this.player = drawFigure(this, PX, GROUND, 'sasha', { scale: 1.5 });
+    this.player = drawFigure(this, PX, GROUND, RUNNER_HERO, { scale: 1.5 });
     this.py = 0;      // height above ground
     this.vy = 0;
     this.ducking = false;
@@ -43,7 +44,7 @@ export class RunnerScene extends LevelScene {
     this.clock = text(this, W - 8, 10, '', { origin: [1, 0], color: 0x101018 });
     hint(this, 8, H - 14, [['up', 'прыжок'], ['down', 'пригнуться']], { color: 0xffffff });
 
-    await new Dialog(this).lines([['sasha', '8:40! Занятие в 9:00. Если опоздаю — Динара не простит. Бегу!']]);
+    await new Dialog(this).lines([[RUNNER_HERO, '8:40! Занятие в 9:00. Если опоздаю — Динара не простит. Бегу!']]);
     this.running = true;
   }
 
@@ -107,7 +108,7 @@ export class RunnerScene extends LevelScene {
     }
     this.dashes.forEach((d) => { d.x -= speed * dt; if (d.x < -30) d.x += 540; });
 
-    // Sasha: jump, gravity, duck.
+    // Jump, gravity and ducking.
     const onGround = this.py <= 0;
     if (onGround && (input.justPressed('up') || input.justPressed('confirm'))) { this.vy = JUMP; beep(700, 0.06, { type: 'triangle' }); }
     this.vy += GRAVITY * dt;
@@ -165,7 +166,7 @@ export class RunnerScene extends LevelScene {
   async arrive() {
     this.running = false;
     beep(880, 0.1); beep(1320, 0.15, { at: 0.1 });
-    await new Dialog(this).lines([['sasha', '8:59. Успел! Даже кофе взять успею.']]);
+    await new Dialog(this).lines([[RUNNER_HERO, '8:59. Успел! Даже кофе взять успею.']]);
     this.complete();
   }
 }
