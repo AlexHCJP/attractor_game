@@ -28,7 +28,7 @@ const sceneKits = {
   runner: { backdrop: 'Улица Алматы', heroes: [RUNNER_HERO], props: ['Машины', 'Автобусы', 'Низко летящие голуби', 'Дорога', 'Вход в школу', 'Счётчик пути'] },
   student: { backdrop: 'Коридор школы' },
   elder: { backdrop: 'Пустая аудитория', props: ['Шляпа Старца в катсцене и в бою', 'Превращение Олега', 'Панель вопросов'], copy: [`Вопросы старца в коде: ${QUESTIONS.length} (черновик)`] },
-  blackout: { backdrop: 'Офис без света', heroes: ['oleg', 'dasha', 'ivan', 'sultan'], props: ['Столы', 'Фонарь', 'Счётчик', 'Записки', 'Панель с комбинацией'] },
+  blackout: { backdrop: 'Офис без света', screenshotCaption: 'Комната после включения света', heroes: ['oleg', 'dasha', 'ivan', 'sultan'], props: ['Столы', 'Фонарь', 'Счётчик', 'Записки', 'Панель с комбинацией'] },
   twoStudents: { backdrop: 'Компьютерный класс', backgroundId: 'twins' },
   lunch: { backdrop: 'Офисная кухня', heroes: ['oleg', 'dinara', 'timur', 'rustam', 'anton', 'ivan', 'dasha', 'artem'], props: ['Стол', 'Бутерброды', 'Ритм-дорожка', 'Метки попадания'] },
   passport: {
@@ -104,7 +104,7 @@ export function renderStages() {
       image.src = screenshot;
       image.alt = 'Кадр игры · ' + level.title;
       image.loading = 'lazy';
-      photo.append(image, node('figcaption', 'Сцена в игре: фон, персонажи и интерфейс'));
+      photo.append(image, node('figcaption', kit.screenshotCaption ?? 'Сцена в игре: фон, персонажи и интерфейс'));
       details.append(photo);
     }
     const cast = node('div');
@@ -187,7 +187,14 @@ export function renderStages() {
       assets.append(gallery);
     }
     if (level.key === 'runner') {
-      for (const [url, caption] of [[runnerMotion, 'Два шага бега и пригибание Султана'], [runnerPigeon, 'Взмах крыльев голубя']]) {
+      const runnerAssets = [
+        [runnerMotion, 'Два шага бега и пригибание Султана'],
+        [runnerPigeon, 'Взмах крыльев голубя'],
+        [artUrl('runner_bus'), 'Городской автобус'],
+        [artUrl('runner_car'), 'Легковая машина'],
+      ];
+      for (const [url, caption] of runnerAssets) {
+        if (!url) continue;
         const figure = node('figure', null, 'stage-strip');
         const image = node('img');
         image.src = url;

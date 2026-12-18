@@ -272,6 +272,18 @@
   "frameWidth": 46,
   "frames": 1
  },
+ "runner_bus": {
+  "body": 44,
+  "frameHeight": 46,
+  "frameWidth": 146,
+  "frames": 1
+ },
+ "runner_car": {
+  "body": 44,
+  "frameHeight": 46,
+  "frameWidth": 116,
+  "frames": 1
+ },
  "runner_pigeon": {
   "body": 44,
   "frameHeight": 46,

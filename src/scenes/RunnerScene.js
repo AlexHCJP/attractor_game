@@ -1,4 +1,3 @@
-import Phaser from 'phaser';
 import { LevelScene } from './LevelScene.js';
 import { FINISH, RUNNER_OBSTACLES, hitsObstacle, jumpHeight, nextObstacle, runnerClock, speedAt } from '../core/runner.js';
 import { RUNNER_HERO } from '../data/levels.js';
@@ -94,20 +93,10 @@ export class RunnerScene extends LevelScene {
   }
 
   spawn(kind) {
-    const r = (x, y, w, h, c) => this.add.rectangle(x, y, w, h, c).setOrigin(0);
     const { w, h, lift } = RUNNER_OBSTACLES[kind];
-    let parts;
-    if (kind === 'car') {
-      const color = Phaser.Utils.Array.GetRandom([0xd94a4a, 0xffffff, 0x3fa9ff, 0x333333]);
-      parts = [r(0, 4, w, 9, color), r(7, 0, 18, 6, color), r(9, 1, 6, 4, 0xbfe6ff), r(17, 1, 6, 4, 0xbfe6ff), r(4, 12, 6, 5, 0x111111), r(24, 12, 6, 5, 0x111111)];
-    } else if (kind === 'bus') {
-      parts = [r(0, 0, w, 26, 0xffc928), r(0, 18, w, 3, 0x2a7a3a), ...[3, 15, 27, 39].map((x) => r(x, 4, 9, 8, 0xbfe6ff)), r(49, 4, 7, 14, 0xbfe6ff), r(6, 25, 9, 5, 0x111111), r(42, 25, 9, 5, 0x111111)];
-    } else {
-      const pigeon = this.add.sprite(w / 2, h, 'runner_pigeon', 0)
-        .setOrigin(0.5, 1).setDisplaySize(w, h).play(PIGEON_FLAP);
-      parts = [pigeon];
-    }
-    const box = this.add.container(W + 10, GROUND - h - lift, parts);
+    const sprite = this.add.sprite(w / 2, h, 'runner_' + kind, 0).setOrigin(0.5, 1).setDisplaySize(w, h);
+    if (kind === 'pigeon') sprite.play(PIGEON_FLAP);
+    const box = this.add.container(W + 10, GROUND - h - lift, [sprite]);
     this.obstacles.push({ box, kind });
   }
 
