@@ -10,7 +10,7 @@ export const BATTLES = {
     bg: 0x1b2433,
     heroes: ['timur', 'sultan', 'irina', 'milana'],
     enemies: [{
-      ...STUDENT, look: 'person', hp: 170,
+      ...STUDENT, look: 'person', hp: 50,
       attacks: [
         { name: 'Чужой код', power: 18, line: 'Это я сам написал, честно!' },
         { name: 'Перенос дедлайна', power: 14, line: 'А можно сдать в следующем году?' },
@@ -45,9 +45,9 @@ export const BATTLES = {
     bg: 0x1b2b26,
     heroes: ['anton', 'nurbol', 'nikita', 'davidlee'],
     enemies: [
-      { id: 'twinA', name: 'Студент «А»', color: 0xd9894a, look: 'person', hp: 110,
+      { id: 'twinA', name: 'Студент «А»', color: 0xd9894a, look: 'person', hp: 50,
         attacks: [{ name: 'Списал', power: 15, line: 'У нас одинаковый код случайно!' }, { name: 'Опоздал', power: 12, line: 'Пробки!' }] },
-      { id: 'twinB', name: 'Студент «Б»', color: 0xd9c84a, look: 'person', hp: 110,
+      { id: 'twinB', name: 'Студент «Б»', color: 0xd9c84a, look: 'person', hp: 50,
         attacks: [{ name: 'Дал списать', power: 15, line: 'Это он у меня!' }, { name: 'Ушёл в чат', power: 12, line: 'Я в телеграме спросил' }] },
     ],
     intro: [[null, 'Двое из ларца, одинаковых с лица. И код у них тоже одинаковый.'], ['nikita', 'Сейчас разберёмся, кто у кого.']],
@@ -57,12 +57,12 @@ export const BATTLES = {
     bg: 0x2a2a2e,
     heroes: ['ruslan', 'timur', 'alexander'],
     enemies: [
-      { id: 'cig', name: 'Сигарета', color: 0xf2f2f2, look: 'cigarette', hp: 80,
+      { id: 'cig', name: 'Сигарета', color: 0xf2f2f2, look: 'cigarette', hp: 50,
         attacks: [{ name: 'Дым', power: 14, line: 'Ещё одну, и работать...' }] },
-      { id: 'iqos', name: 'Айкос', color: 0x6a6a7a, look: 'iqos', hp: 80,
+      { id: 'iqos', name: 'Айкос', color: 0x6a6a7a, look: 'iqos', hp: 50,
         attacks: [{ name: 'Стик', power: 13, line: 'Я же не дым, я пар!' }] },
       // TODO заказчик: что такое «Пума»?
-      { id: 'puma', name: 'Пума', color: 0xd04ad9, look: 'puma', hp: 80,
+      { id: 'puma', name: 'Пума', color: 0xd04ad9, look: 'puma', hp: 50,
         attacks: [{ name: 'Затяжка', power: 15, line: 'Арбуз-мята, 6000 затяжек!' }] },
     ],
     intro: [['ruslan', 'Пять минут перерыва...'], ['timur', 'Ребята, вас окружили.'], ['alexander', 'Пора бросать. Прямо сейчас.']],

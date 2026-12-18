@@ -96,7 +96,7 @@ export class BlackoutScene extends LevelScene {
     if (input.justPressed('right')) this.slot = (this.slot + 1) % 4;
     if (input.justPressed('up')) this.guess[this.slot] = (this.guess[this.slot] + 1) % 10;
     if (input.justPressed('down')) this.guess[this.slot] = (this.guess[this.slot] + 9) % 10;
-    if (input.justPressed('cancel')) { this.closePanel(); return; }
+    if (input.justPressed('cancel')) { input.consume(); this.closePanel(); return; }
     if (input.justPressed('confirm')) { this.check(); return; }
     this.renderPanel();
   }

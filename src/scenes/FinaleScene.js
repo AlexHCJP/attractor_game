@@ -34,9 +34,10 @@ export class FinaleScene extends LevelScene {
   }
 
   credits() {
+    const step = (W - 40) / (CAST.length - 1); // whole team fits the screen width
     CAST.forEach((id, i) => {
       const fig = drawFigure(this, -20 - i * 30, H - 30, id, { scale: 1.2 });
-      this.tweens.add({ targets: fig, x: 40 + i * 34, duration: 1500 + i * 80, ease: 'Sine.out' });
+      this.tweens.add({ targets: fig, x: 12 + i * step, duration: 1500 + i * 80, ease: 'Sine.out' });
     });
     const names = CAST.map((id) => CHARACTERS[id].name).join(' · ');
     this.add.rectangle(W / 2, H / 2 + 42, W - 16, 62, 0x04091b, 0.76);

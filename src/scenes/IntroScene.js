@@ -59,7 +59,7 @@ export class IntroScene extends LevelScene {
     if (input.justPressed('right')) this.index = (this.index + 1) % n;
     if (input.justPressed('up') || input.justPressed('down')) this.index = (this.index + PER_ROW) % n;
     this.moveCursor();
-    if (input.justPressed('cancel')) { this.busy = true; await this.finish(); return; }
+    if (input.justPressed('cancel')) { input.consume(); this.busy = true; await this.finish(); return; }
     if (!input.justPressed('confirm')) return;
     this.busy = true;
     const id = CAST[this.index];

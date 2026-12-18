@@ -41,6 +41,7 @@ class InputHub {
       if (a) this.held.keyboard.delete(a);
     });
     window.addEventListener('blur', () => this.held.keyboard.clear());
+    window.addEventListener('gamepadconnected', () => { this.lastDevice = 'gamepad'; });
     window.addEventListener('gamepaddisconnected', () => {
       this.held.gamepad.clear();
       this.lastDevice = 'keyboard';
