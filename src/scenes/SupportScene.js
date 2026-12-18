@@ -48,8 +48,12 @@ export class SupportScene extends LevelScene {
     const students = Array.from({ length: 6 }, (_, i) => {
       const sx = x + 92 + (i % 3) * 46;
       const sy = y + 56 + Math.floor(i / 3) * 44;
-      this.add.rectangle(sx - 12, sy - 2, 24, 6, 0x8a6a4a).setOrigin(0);
       const fig = drawFigure(this, sx, sy, CLASSROOM_STUDENT, { scale: 0.88 });
+      this.add.rectangle(sx - 12, sy - 7, 24, 5, 0xa58359).setOrigin(0);
+      this.add.rectangle(sx - 10, sy - 2, 20, 5, 0x654b37).setOrigin(0);
+      for (const x of [sx - 9, sx + 7]) {
+        this.add.rectangle(x, sy + 3, 2, 3, 0x49382d).setOrigin(0);
+      }
       return { x: sx, y: sy, fig, raised: 0 };
     });
     return { x, y, screen, live, students };

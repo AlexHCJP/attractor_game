@@ -3,7 +3,7 @@ import { score } from '../core/lunch.js';
 import { input } from '../core/input.js';
 import { beep } from '../core/sfx.js';
 import { drawBackdrop } from '../ui/art.js';
-import { drawFigure } from '../ui/figure.js';
+import { drawFigure, footShadow } from '../ui/figure.js';
 import { Dialog } from '../ui/dialog.js';
 import { text, hint } from '../ui/text.js';
 import { W, H, C } from '../ui/theme.js';
@@ -24,12 +24,20 @@ export class LunchScene extends LevelScene {
   async create() {
     this.cameras.main.setBackgroundColor(0x2a2233);
     if (!drawBackdrop(this, 'lunch')) this.add.rectangle(0, 170, W, 100, 0x4a3426).setOrigin(0);
-    this.add.rectangle(20, 150, W - 40, 14, 0x8a6a4a).setOrigin(0);
-    this.eaters = EATERS.map((id, i) => {
-      const x = 46 + i * 56;
-      const fig = drawFigure(this, x, 156, id, { scale: 1.5 });
-      const bread = this.add.rectangle(x + 10, 128, 18, 8, 0xe8c27a).setOrigin(0.5);
-      const fill = this.add.rectangle(x + 10, 128, 18, 3, 0x7ad46a).setOrigin(0.5);
+    const diners = EATERS.map((id, i) => {
+      const x = 44 + i * 56;
+      footShadow(this, x, 207);
+      return { x, fig: drawFigure(this, x, 206, id, { scale: 1.5 }) };
+    });
+    for (const x of [29, W - 36]) {
+      this.add.rectangle(x, 205, 7, 9, 0x64402d).setOrigin(0);
+    }
+    this.add.rectangle(20, 190, W - 40, 18, 0x7c5035).setOrigin(0);
+    this.add.rectangle(20, 190, W - 40, 5, 0xb58053).setOrigin(0);
+    this.add.rectangle(22, 204, W - 44, 3, 0x64402d).setOrigin(0);
+    this.eaters = diners.map(({ x, fig }) => {
+      const bread = this.add.rectangle(x + 10, 186, 18, 8, 0xe8c27a).setOrigin(0.5);
+      const fill = this.add.rectangle(x + 10, 186, 18, 3, 0x7ad46a).setOrigin(0.5);
       return { fig, bread, fill, baseY: fig.y };
     });
     text(this, 8, 8, 'Обед', { color: C.accent });

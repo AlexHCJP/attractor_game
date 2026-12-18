@@ -10,6 +10,10 @@ const darker = (c, k = 0.6) => {
   return (r << 16) | (g << 8) | b;
 };
 
+export function footShadow(scene, x, y, width = 21) {
+  return scene.add.ellipse(x, y, width, 5, 0x110c18).setAlpha(0.42);
+}
+
 const WOOD = 0x8a5a3a, STEEL = 0xb8b8c8, GOLD = 0xffd700;
 
 /** Fantasy costume by look: parts drawn behind the body, in front of it, and skin colour. */

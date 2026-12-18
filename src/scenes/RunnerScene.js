@@ -1,19 +1,19 @@
 import Phaser from 'phaser';
 import { LevelScene } from './LevelScene.js';
-import { FINISH, speedAt, nextObstacle } from '../core/runner.js';
+import { FINISH, RUNNER_OBSTACLES, hitsObstacle, jumpHeight, nextObstacle, speedAt } from '../core/runner.js';
 import { RUNNER_HERO } from '../data/levels.js';
 import { input } from '../core/input.js';
 import { beep } from '../core/sfx.js';
 import { scrollBackdrop } from '../ui/art.js';
-import { drawFigure } from '../ui/figure.js';
+import { drawFigure, footShadow } from '../ui/figure.js';
 import { Dialog } from '../ui/dialog.js';
 import { text, hint } from '../ui/text.js';
 import { W, H, C } from '../ui/theme.js';
 
 const GROUND = 228;
 const PX = 70;
-const GRAVITY = 1100;
-const JUMP = -340;
+const PLAYER_SCALE = 1.5;
+const DUCK_SCALE = 0.75;
 
 /** Level 1: Sultan runs to work. Jump over cars and buses, duck under flyers. */
 export class RunnerScene extends LevelScene {
@@ -34,10 +34,9 @@ export class RunnerScene extends LevelScene {
     this.add.rectangle(0, GROUND, W, 3, 0x9a9aa8).setOrigin(0);
     this.dashes = Array.from({ length: 9 }, (_, i) => this.add.rectangle(i * 60, GROUND + 20, 30, 3, 0xffffff).setOrigin(0));
 
-    this.player = drawFigure(this, PX, GROUND, RUNNER_HERO, { scale: 1.5 });
-    this.py = 0;      // height above ground
-    this.vy = 0;
-    this.ducking = false;
+    this.shadow = footShadow(this, PX, GROUND + 1, 21);
+    this.player = drawFigure(this, PX, GROUND, RUNNER_HERO, { scale: PLAYER_SCALE });
+    this.jumpTime = null;
     this.distance = 0;
     this.nextAt = 300;
     this.obstacles = [];
@@ -82,23 +81,21 @@ export class RunnerScene extends LevelScene {
 
   spawn(kind) {
     const r = (x, y, w, h, c) => this.add.rectangle(x, y, w, h, c).setOrigin(0);
-    let parts, w, h, lift = 0;
+    const { w, h, lift } = RUNNER_OBSTACLES[kind];
+    let parts;
     if (kind === 'car') {
       const color = Phaser.Utils.Array.GetRandom([0xd94a4a, 0xffffff, 0x3fa9ff, 0x333333]);
-      w = 34; h = 16;
-      parts = [r(0, 4, 34, 9, color), r(7, 0, 18, 6, color), r(9, 1, 6, 4, 0xbfe6ff), r(17, 1, 6, 4, 0xbfe6ff), r(4, 12, 6, 5, 0x111111), r(24, 12, 6, 5, 0x111111)];
+      parts = [r(0, 4, w, 9, color), r(7, 0, 18, 6, color), r(9, 1, 6, 4, 0xbfe6ff), r(17, 1, 6, 4, 0xbfe6ff), r(4, 12, 6, 5, 0x111111), r(24, 12, 6, 5, 0x111111)];
     } else if (kind === 'bus') {
-      w = 58; h = 30;
-      parts = [r(0, 0, 58, 26, 0xffc928), r(0, 18, 58, 3, 0x2a7a3a), ...[3, 15, 27, 39].map((x) => r(x, 4, 9, 8, 0xbfe6ff)), r(49, 4, 7, 14, 0xbfe6ff), r(6, 25, 9, 5, 0x111111), r(42, 25, 9, 5, 0x111111)];
+      parts = [r(0, 0, w, 26, 0xffc928), r(0, 18, w, 3, 0x2a7a3a), ...[3, 15, 27, 39].map((x) => r(x, 4, 9, 8, 0xbfe6ff)), r(49, 4, 7, 14, 0xbfe6ff), r(6, 25, 9, 5, 0x111111), r(42, 25, 9, 5, 0x111111)];
     } else {
       // TODO заказчик: «пшечки» — пока птичка.
-      w = 14; h = 8; lift = 24;
       const wing = r(3, -3, 8, 4, 0x222233);
       parts = [r(0, 2, 14, 5, 0x222233), r(11, 2, 4, 2, 0xffb23f), wing];
       this.tweens.add({ targets: wing, scaleY: -1, yoyo: true, repeat: -1, duration: 160 });
     }
     const box = this.add.container(W + 10, GROUND - h - lift, parts);
-    this.obstacles.push({ box, w, h, lift });
+    this.obstacles.push({ box, kind });
   }
 
   update(_, dtMs) {
@@ -115,16 +112,21 @@ export class RunnerScene extends LevelScene {
     }
     this.dashes.forEach((d) => { d.x -= speed * dt; if (d.x < -30) d.x += 540; });
 
-    // Jump, gravity and ducking.
-    const onGround = this.py <= 0;
-    if (onGround && (input.justPressed('up') || input.justPressed('confirm'))) { this.vy = JUMP; beep(700, 0.06, { type: 'triangle' }); }
-    this.vy += GRAVITY * dt;
-    this.py = Math.max(0, this.py - this.vy * dt);
-    if (this.py === 0) this.vy = 0;
-    this.ducking = onGround && input.isDown('down');
-    const sy = this.ducking ? 0.75 : 1.5;
-    this.player.setScale(1.5, sy).setY(GROUND - this.py - 24 * sy);
-    const ph = 24 * sy;
+    // Evaluate the same jump arc regardless of how often frames are drawn.
+    if (this.jumpTime === null && (input.justPressed('up') || input.justPressed('confirm'))) {
+      this.jumpTime = 0;
+      beep(700, 0.06, { type: 'triangle' });
+    }
+    let lift = 0;
+    if (this.jumpTime !== null) {
+      this.jumpTime += dt;
+      lift = jumpHeight(this.jumpTime);
+      if (lift === 0) this.jumpTime = null;
+    }
+    const sy = this.jumpTime === null && input.isDown('down') ? DUCK_SCALE : PLAYER_SCALE;
+    const playerHeight = 24 * sy;
+    this.player.setScale(PLAYER_SCALE, sy).setY(GROUND - lift - playerHeight);
+    this.shadow.setAlpha(0.42 - lift / 320);
 
     // Obstacles.
     if (this.distance < FINISH - 400 && this.distance >= this.nextAt) {
@@ -132,11 +134,9 @@ export class RunnerScene extends LevelScene {
       this.spawn(o.kind);
       this.nextAt = this.distance + o.gap;
     }
-    const pBox = { x: PX - 9, y: GROUND - this.py - ph + 3, w: 18, h: ph - 3 };
     for (const o of this.obstacles) {
       o.box.x -= speed * dt;
-      const oBox = { x: o.box.x + 3, y: GROUND - o.h - o.lift + 2, w: o.w - 6, h: o.h - 4 };
-      if (pBox.x < oBox.x + oBox.w && pBox.x + pBox.w > oBox.x && pBox.y < oBox.y + oBox.h && pBox.y + pBox.h > oBox.y) {
+      if (hitsObstacle(o.kind, o.box.x, PX, lift, playerHeight)) {
         this.crash();
         return;
       }

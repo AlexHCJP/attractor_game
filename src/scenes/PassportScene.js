@@ -22,8 +22,10 @@ export class PassportScene extends LevelScene {
   async create() {
     this.cameras.main.setBackgroundColor(0x24303a);
     const backdrop = drawBackdrop(this, 'passport');
-    this.counterFeet = backdrop ? 177 : 150;
-    if (!backdrop) {
+    this.counterFeet = backdrop ? 206 : 150;
+    if (backdrop) {
+      drawBackdrop(this, 'passport').setCrop(0, 176, 170, 78).setDepth(2);
+    } else {
       this.add.rectangle(0, 0, 170, 170, 0x3a4a5a).setOrigin(0);
       this.add.rectangle(0, 150, 170, 26, 0x6a5040).setOrigin(0);
       this.add.rectangle(170, 0, 4, 176, 0x111111).setOrigin(0);
@@ -34,7 +36,7 @@ export class PassportScene extends LevelScene {
     text(this, 302, 13, 'Правила дня:', { color: 0x332200 });
     RULES.forEach((r, i) => text(this, 302, 27 + i * 12, `• ${r.text}`, { color: 0x332200, wrap: 170 }));
 
-    this.stats = text(this, 8, 204, '', {});
+    this.stats = text(this, 8, 204, '', { depth: 3 });
     this.add.rectangle(0, H - 18, W, 18, 0x11131d, 0.76).setOrigin(0);
     hint(this, 8, H - 14, [['left', 'отказать'], ['right', 'принять']]);
     this.n = 0;

@@ -1,7 +1,28 @@
 import { test, expect } from 'vitest';
-import { nextObstacle, FINISH } from '../src/core/runner.js';
+import { FINISH, RUNNER_OBSTACLES, hitsObstacle, jumpHeight, nextObstacle, speedAt } from '../src/core/runner.js';
 
 const seq = (n = 400) => { let x = 7; return () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; };
+
+test.each([20, 30, 60, 144])('a bus can be cleared at %i FPS across the full speed range', fps => {
+  const dt = 1 / fps;
+  for (const distance of [0, FINISH / 2, FINISH]) {
+    const speed = speedAt(distance);
+    // The bus front is 28–44 px ahead when the jump starts.
+    for (const lead of [28, 36, 44]) {
+      let x = lead;
+      for (let time = dt; x + RUNNER_OBSTACLES.bus.w >= -9; time += dt) {
+        x -= speed * dt;
+        expect(hitsObstacle('bus', x, 0, jumpHeight(time), 36)).toBe(false);
+      }
+    }
+  }
+});
+
+test('standing in front of a bus still crashes and ducking clears a flyer', () => {
+  expect(hitsObstacle('bus', -20, 0, 0, 36)).toBe(true);
+  expect(hitsObstacle('flyer', -4, 0, 0, 36)).toBe(true);
+  expect(hitsObstacle('flyer', -4, 0, 0, 18)).toBe(false);
+});
 
 test('no flyers in the first 20% of the way', () => {
   const rng = seq();
