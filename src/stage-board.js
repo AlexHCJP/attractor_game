@@ -37,7 +37,7 @@ const sceneKits = {
   },
   alley: {
     backdrop: 'Аллея ночью', heroes: ['dasha'],
-    props: ['Дорожка', 'Фонари', 'Таблички', 'Портреты с инициалами'],
+    props: ['Дорожка', 'Фонари', 'Таблички', 'Портреты и таблички с инициалами'],
     copy: ALLEY.map(({ characterId, text }) => `${CHARACTERS[characterId].name} · ${text}`),
   },
   boss: { backdrop: 'Арена 2026', props: ['Фазы босса', 'Реплики переходов'] },

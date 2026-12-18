@@ -17,10 +17,28 @@
   "frameWidth": 102,
   "frames": 5
  },
+ "anim_dasha": {
+  "body": 80,
+  "frameHeight": 90,
+  "frameWidth": 118,
+  "frames": 5
+ },
+ "anim_davidlee": {
+  "body": 80,
+  "frameHeight": 86,
+  "frameWidth": 84,
+  "frames": 5
+ },
  "anim_dinara": {
   "body": 80,
   "frameHeight": 98,
   "frameWidth": 100,
+  "frames": 5
+ },
+ "anim_irina": {
+  "body": 80,
+  "frameHeight": 90,
+  "frameWidth": 82,
   "frames": 5
  },
  "anim_ivan": {
@@ -31,8 +49,20 @@
  },
  "anim_milana": {
   "body": 80,
-  "frameHeight": 83,
-  "frameWidth": 80,
+  "frameHeight": 92,
+  "frameWidth": 102,
+  "frames": 5
+ },
+ "anim_nikita": {
+  "body": 80,
+  "frameHeight": 95,
+  "frameWidth": 102,
+  "frames": 5
+ },
+ "anim_nurasyl": {
+  "body": 80,
+  "frameHeight": 109,
+  "frameWidth": 106,
   "frames": 5
  },
  "anim_nurbol": {
@@ -63,6 +93,12 @@
   "body": 80,
   "frameHeight": 88,
   "frameWidth": 68,
+  "frames": 5
+ },
+ "anim_zhanna": {
+  "body": 80,
+  "frameHeight": 90,
+  "frameWidth": 94,
   "frames": 5
  },
  "hero_anton": {

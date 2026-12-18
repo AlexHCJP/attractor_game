@@ -31,7 +31,12 @@ export class AlleyScene extends LevelScene {
       const ch = CHARACTERS[a.characterId];
       this.add.rectangle(x, GROUND - 4, 4, 30, 0x6a5040).setOrigin(0.5, 1);
       this.add.rectangle(x, GROUND - 98, 150, 100, 0x2a2140).setStrokeStyle(2, 0xffd98a);
-      drawPortrait(this, x - 70, GROUND - 142, ch);
+      if (['anim_', 'hero_'].some(prefix => this.textures.exists(prefix + ch.id))) {
+        this.add.rectangle(x - 54, GROUND - 126, 32, 32, 0x191620).setStrokeStyle(1, 0xffd98a);
+        drawFigure(this, x - 54, GROUND - 112, ch, { scale: 0.85 });
+      } else {
+        drawPortrait(this, x - 70, GROUND - 142, ch);
+      }
       text(this, x - 32, GROUND - 134, ch.name, { color: 0xffd98a });
       text(this, x - 70, GROUND - 104, a.text, { wrap: 140, color: 0xffffff });
     });

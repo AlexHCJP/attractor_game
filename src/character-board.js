@@ -12,6 +12,10 @@ const references = import.meta.glob('../photos/*.{png,jpg,jpeg,webp}', {
 const photos = new Map(Object.entries(references).map(([path, url]) => [
   path.split('/').at(-1).replace(/\.[^.]+$/, ''), url,
 ]));
+const nonPortraitReferences = {
+  oleg: 'Аватар · нет фото',
+  davidlee: 'Референс гитары · нет портрета',
+};
 const storageKey = 'attractor.character-board.order';
 const tile = 96;
 const poseNames = {
@@ -31,7 +35,7 @@ const cards = new Map(characters.map((character, row) => {
   const { id, name, cls } = character;
   const element = template.content.firstElementChild.cloneNode(true);
   const photo = photos.get(id);
-  const hasPhoto = Boolean(photo) && id !== 'oleg';
+  const hasPhoto = Boolean(photo) && !Object.hasOwn(nonPortraitReferences, id);
   const link = element.querySelector('.reference a');
   const image = link.querySelector('img');
   element.dataset.id = id;
@@ -40,7 +44,7 @@ const cards = new Map(characters.map((character, row) => {
   element.querySelector('.role').textContent = cls;
   element.querySelector('.reorder').setAttribute('aria-label', `Порядок карточки: ${name}`);
   if (photo) {
-    const caption = hasPhoto ? 'Фото' : 'Аватар · нет фото';
+    const caption = nonPortraitReferences[id] ?? 'Фото';
     link.href = photo;
     link.hidden = false;
     image.src = photo;
