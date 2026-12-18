@@ -1,6 +1,5 @@
 import Phaser from 'phaser';
 import Sortable from 'sortablejs';
-import { ALLEY } from './data/alley.js';
 import { CHARACTERS } from './data/characters.js';
 import { figureArtKey, loadArt, POSE } from './ui/art.js';
 import { drawFigure } from './ui/figure.js';
@@ -26,11 +25,11 @@ const poseNames = {
   hurt: 'Урон',
   win: 'Победа',
 };
-const characters = Object.values(CHARACTERS);
-const statues = new Map(ALLEY.map((person) => [person.id, person]));
 const board = document.querySelector('#board');
 const template = document.querySelector('#character-card');
 const { npcPreviews, heroPreviews } = renderStages();
+const stageCharacters = new Set(heroPreviews.map(({ id }) => id));
+const characters = Object.values(CHARACTERS).filter(({ id }) => stageCharacters.has(id));
 const summary = document.querySelector('#summary');
 
 const cards = new Map(characters.map((character, row) => {
@@ -136,15 +135,6 @@ class PreviewScene extends Phaser.Scene {
     for (const [row, character] of characters.entries()) {
       const card = cards.get(character.id);
       const texture = figureArtKey(this, character.id);
-      const statue = statues.get(character.id);
-      const statueKey = 'statue_' + character.id;
-      if (!texture && statue && this.textures.exists(statueKey)) {
-        card.hasSprite = true;
-        card.element.querySelector('.role').textContent = statue.team + ' · Аллея героев';
-        this.add.image(tile / 2, row * tile + 90, statueKey, 0).setOrigin(0.5, 1).setScale(0.9);
-        addPose(card, character, 'Статуя в игре', POSE.idle);
-        continue;
-      }
       card.hasSprite = Boolean(texture);
       const count = texture ? this.textures.get(texture).frameTotal - 1 : 1;
       card.element.classList.toggle('has-poses', count > 1);
